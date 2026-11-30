@@ -911,6 +911,17 @@
 			} catch ( e ) {}
 		} );
 
+		// Lanes: no Swiper either. Moved by lanes.js (loaded after this file,
+		// only where Lanes are shown); not before it is there.
+		( root || document ).querySelectorAll( '[data-wp-swiper-lanes]' ).forEach( function ( el ) {
+			if ( el.wpSwiperLanes || typeof window.wpSwiperLanes !== 'function' ) {
+				return;
+			}
+			try {
+				el.wpSwiperLanes = window.wpSwiperLanes( el, JSON.parse( el.getAttribute( 'data-wp-swiper-lanes' ) ) ) || true;
+			} catch ( e ) {}
+		} );
+
 		// Sliders: made Swipers by slider.js (loaded after Swiper and this
 		// file, only where a slider is shown); not before both are there.
 		if ( typeof window.Swiper === 'undefined' || typeof window.wpSwiperSlider !== 'function' ) {

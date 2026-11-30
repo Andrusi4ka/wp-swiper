@@ -45,7 +45,7 @@ class WP_Swiper_Settings {
 	 * background"); Art: a grid stretches to the block, a ring or SVG shape is
 	 * placed in it (Background size and position, WP_Swiper_Art::render()).
 	 */
-	const BACKGROUND_EFFECTS = array( 'slide', 'fade', 'collage', 'art' );
+	const BACKGROUND_EFFECTS = array( 'slide', 'fade', 'lanes', 'collage', 'art' );
 
 	/**
 	 * Effects with a main image that can zoom ("Zoom the main image"); Slide
@@ -87,25 +87,25 @@ class WP_Swiper_Settings {
 	 * stand apart, Fade and Thumbnails, one photo framed by it, and Flip, its
 	 * card turning with it (see shadow() for the rest of the conditions).
 	 */
-	const SHADOW_EFFECTS = array( 'slide', 'fade', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'collage', 'art', 'text-mask' );
+	const SHADOW_EFFECTS = array( 'slide', 'fade', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * Of those, the ones that keep it as a background (Use as background): their
 	 * photos stand apart there too (a sliders' photo fills the block).
 	 */
-	const SHADOW_BACKGROUND_EFFECTS = array( 'collage', 'art' );
+	const SHADOW_BACKGROUND_EFFECTS = array( 'lanes', 'collage', 'art' );
 
 	/**
 	 * Effects whose photos can zoom under the pointer (Zoom on hover): not
 	 * those that turn in 3D (Cube, Flip, Coverflow, Cards).
 	 */
-	const HOVER_ZOOM_EFFECTS = array( 'slide', 'fade', 'creative', 'thumbs', 'collage', 'art', 'text-mask' );
+	const HOVER_ZOOM_EFFECTS = array( 'slide', 'fade', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * Effects whose photos can have a Gradient over them: all of them (a
 	 * slider's and collage's each photo, Art's and Text mask's whole shape).
 	 */
-	const GRADIENT_EFFECTS = array( 'slide', 'fade', 'cube', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'collage', 'art', 'text-mask' );
+	const GRADIENT_EFFECTS = array( 'slide', 'fade', 'cube', 'coverflow', 'flip', 'cards', 'creative', 'thumbs', 'lanes', 'collage', 'art', 'text-mask' );
 
 	/**
 	 * The CSS a caption's or description's markup may keep (its editor's: a
@@ -194,7 +194,8 @@ class WP_Swiper_Settings {
 		return 'horizontal' === $settings['direction']
 			&& ! self::is_background( $settings )
 			&& ! self::is_marquee( $settings )
-			&& ! self::is_collage( $settings );
+			&& ! self::is_collage( $settings )
+			&& ! self::is_lanes( $settings );
 	}
 
 	/**
@@ -430,6 +431,33 @@ class WP_Swiper_Settings {
 	 */
 	public static function is_collage( $settings ) {
 		return 'collage' === $settings['effect'];
+	}
+
+	/**
+	 * Lanes effect: rows or columns of photos, each moving on its own in a
+	 * loop (lanes.js), not a slider.
+	 *
+	 * @param array $settings Slider settings.
+	 * @return bool
+	 */
+	public static function is_lanes( $settings ) {
+		return 'lanes' === $settings['effect'];
+	}
+
+	/**
+	 * The Lanes' Image proportions as width / height; 0 for Original (each
+	 * photo its own).
+	 *
+	 * @param array $settings Slider settings.
+	 * @return float
+	 */
+	public static function lanes_ratio( $settings ) {
+		$choice = isset( $settings['lanes_ratio'] ) ? (string) $settings['lanes_ratio'] : '';
+		if ( 'original' === $choice || ! isset( self::fields()['lanes_ratio']['choices'][ $choice ] ) ) {
+			return 'original' === $choice ? 0.0 : round( 4 / 3, 4 );
+		}
+		$sides = self::ratio_sides( $choice );
+		return round( $sides[0] / $sides[1], 4 );
 	}
 
 	/**
@@ -778,6 +806,11 @@ class WP_Swiper_Settings {
 						'effect_shadow_color',
 					),
 				),
+				// The Lanes effect's main block: how they run.
+				'lanes'       => array(
+					'title'  => __( 'Lanes', 'wp-swiper' ),
+					'fields' => array( 'lanes_orientation', 'lanes_count', 'lanes_speed', 'lanes_direction', 'lanes_alternate', 'lanes_tilt', 'lanes_pause' ),
+				),
 				'arrangement' => array(
 					'title'  => __( 'Arrangement', 'wp-swiper' ),
 					'fields' => array( 'collage_layout', 'collage_order', 'collage_count', 'collage_columns', 'collage_row_height', 'collage_row_exact', 'collage_rotate', 'collage_rotate_fit' ),
@@ -787,7 +820,7 @@ class WP_Swiper_Settings {
 				// Collage's, Art's, Text mask's), then the slider's image fit.
 				'size'        => array(
 					'title'  => __( 'Size', 'wp-swiper' ),
-					'fields' => array( 'height', 'art_height', 'space_between', 'collage_gap', 'art_gap', 'text_mask_gap', 'art_align', 'text_mask_align_v', 'text_mask_align_h', 'slide_ratio', 'slide_ratio_custom', 'slide_distribution', 'image_fit', 'image_position', 'image_align', 'image_align_vertical' ),
+					'fields' => array( 'height', 'art_height', 'space_between', 'collage_gap', 'lanes_gap', 'art_gap', 'text_mask_gap', 'lanes_ratio', 'art_align', 'text_mask_align_v', 'text_mask_align_h', 'slide_ratio', 'slide_ratio_custom', 'slide_distribution', 'image_fit', 'image_position', 'image_align', 'image_align_vertical' ),
 				),
 				'slides'      => array(
 					'title'  => __( 'Slides', 'wp-swiper' ),
@@ -890,10 +923,10 @@ class WP_Swiper_Settings {
 			$blocks[ $page ] = $art_blocks + $blocks[ $page ];
 		}
 		// Layout: one order for every effect (each sees only the blocks with
-		// its fields): its main block (Effect, Arrangement, Art / Text mask),
-		// Size, its own blocks, then Look, Zoom and Background.
+		// its fields): its main block (Effect, Lanes, Arrangement, Art / Text
+		// mask), Size, its own blocks, then Look, Zoom and Background.
 		$layout = array();
-		foreach ( array( 'effect', 'arrangement', 'art', 'size', 'collage_content', 'slides' ) as $name ) {
+		foreach ( array( 'effect', 'lanes', 'arrangement', 'art', 'size', 'collage_content', 'slides' ) as $name ) {
 			$layout[ $name ] = $blocks['layout'][ $name ];
 		}
 		$blocks['layout'] = $layout + $blocks['layout'];

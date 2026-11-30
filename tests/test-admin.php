@@ -488,7 +488,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		$this->assertSame( 1, preg_match( '#^\s*<legend>[^<]*</legend>\s*<div class="wp-swiper-block" data-block="video_posters"><h4 class="wp-swiper-subheading">Posters</h4><div class="wp-swiper-field wp-swiper-posters" data-field="video_posters">#', $match[1] ) );
 		$this->assertLessThan( strpos( $match[1], 'data-block="video_playback"' ), strpos( $match[1], 'data-block="video_posters"' ) );
 		// The effects a field belongs to, for admin.js.
-		$this->assertStringContainsString( 'data-field="background" data-effects="slide fade collage art"', $html );
+		$this->assertStringContainsString( 'data-field="background" data-effects="slide fade lanes collage art"', $html );
 		// Use as background: no page of its own, the last block of Layout.
 		$this->assertStringNotContainsString( 'id="wp-swiper-page-background"', $html );
 		$this->assertStringNotContainsString( 'data-page="background"', $html );

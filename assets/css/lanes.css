@@ -1,0 +1,85 @@
+/* WP Swiper, the Lanes effect: rows or columns of photos, each moving on its
+   own in a loop (lanes.js). Loaded only where Lanes are shown, after
+   frontend.css, whose rules for the photos (.swiper-slide, .wp-swiper__media:
+   corners, border, gradient, shadow, zoom on hover, captions) apply here too.
+
+   The block (.wp-swiper-lanes) has the Height and clips; in its middle the
+   stage, turned by the Tilt and large enough to cover the block whatever the
+   angle, holds the lanes side by side. Each lane's track holds its photos,
+   repeated, and is moved along the lane by lanes.js; the sizes are lanes.js's
+   too (inline). */
+
+.wp-swiper .wp-swiper-lanes {
+	position: relative;
+	overflow: hidden;
+	height: var(--wp-swiper-height, 500px);
+}
+
+@media (max-width: 1024px) {
+	.wp-swiper .wp-swiper-lanes {
+		height: var(--wp-swiper-height-tablet, var(--wp-swiper-height, 500px));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-swiper .wp-swiper-lanes {
+		height: var(--wp-swiper-height-mobile, var(--wp-swiper-height-tablet, var(--wp-swiper-height, 500px)));
+	}
+}
+
+/* Height "Auto" (lanes.js sizes the outer block to its column) and a
+   background (the block it fills): all of it. */
+.wp-swiper.wp-swiper--fill .wp-swiper-lanes,
+.wp-swiper.wp-swiper--background .wp-swiper-lanes {
+	height: 100%;
+}
+
+.wp-swiper-lanes__stage {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: flex;
+	flex-direction: column;
+	transform: translate(-50%, -50%);
+}
+
+.wp-swiper--lanes-columns .wp-swiper-lanes__stage {
+	flex-direction: row;
+}
+
+.wp-swiper-lanes__lane {
+	position: relative;
+	flex: none;
+}
+
+.wp-swiper--lanes-rows .wp-swiper-lanes__lane {
+	width: 100%;
+}
+
+.wp-swiper--lanes-columns .wp-swiper-lanes__lane {
+	height: 100%;
+}
+
+.wp-swiper-lanes__track {
+	display: flex;
+	will-change: transform;
+}
+
+.wp-swiper--lanes-rows .wp-swiper-lanes__track {
+	height: 100%;
+}
+
+.wp-swiper--lanes-columns .wp-swiper-lanes__track {
+	flex-direction: column;
+	width: 100%;
+}
+
+/* Each photo as lanes.js sizes it (its lane's thickness, its proportions). */
+.wp-swiper .wp-swiper-lanes .swiper-slide {
+	flex: none;
+	aspect-ratio: auto;
+}
+
+.wp-swiper--lightbox .wp-swiper-lanes .swiper-slide[data-wp-swiper-full] {
+	cursor: zoom-in;
+}

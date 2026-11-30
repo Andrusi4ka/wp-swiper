@@ -16,6 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 return array_merge(
 	require __DIR__ . '/settings-fields/general.php',
 	require __DIR__ . '/settings-fields/layout-collage.php',
+	require __DIR__ . '/settings-fields/layout-lanes.php',
 	require __DIR__ . '/settings-fields/layout-look.php',
 	require __DIR__ . '/settings-fields/layout-effects.php',
 	require __DIR__ . '/settings-fields/content.php',

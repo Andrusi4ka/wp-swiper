@@ -45,7 +45,7 @@ class Test_WP_Swiper_Effect_Notes extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( '<span class="wp-swiper-notes__title" data-effect="slide" hidden>What Slide can do</span>', $html );
 		$this->assertStringContainsString( '<ul class="wp-swiper-notes__list" data-effect="collage"><li>', $html );
 		$this->assertStringContainsString( '<ul class="wp-swiper-notes__list" data-effect="text-mask" hidden>', $html );
-		$this->assertSame( 11, substr_count( $html, '<ul class="wp-swiper-notes__list"' ) );
+		$this->assertSame( 12, substr_count( $html, '<ul class="wp-swiper-notes__list"' ) );
 		// Escaped (a theme&#039;s).
 		$this->assertStringContainsString( 'a theme&#039;s HTML block', $html );
 		$this->assertStringContainsString( '<p class="wp-swiper-notes__all">Every effect:', $html );

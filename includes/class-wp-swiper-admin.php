@@ -173,6 +173,8 @@ class WP_Swiper_Admin {
 						'vertical'   => __( 'Slider height', 'wp-swiper' ),
 						// The whole collage (templates, Grid, Random mosaic).
 						'collage'    => __( 'Collage height', 'wp-swiper' ),
+						// The whole block the lanes share.
+						'lanes'      => __( 'Height', 'wp-swiper' ),
 					),
 					// The preview at a screen size of one's own whose width takes
 					// another device's settings (admin.js; WP_Swiper_Preview::device_at()).

@@ -691,6 +691,38 @@
   обертання точки — не треба. Тести: `test-settings.php`, `test-render.php`,
   `tests/browser/separator-spin.spec.js` (випадки `marquee-spin`,
   `marquee-spin-reverse`, без знімків).
+- **Ефект Lanes** (2026-11-30, ідея користувача — банер зі стрічками фото,
+  що їдуть назустріч; рішення: окремий ефект, а не опція Continuous scroll,
+  бо зі Slide йому майже нічого не треба). Не слайдер, як Collage: без
+  Swiper (лайтбокс вантажить його сам), без Controls (`is-not-applicable`,
+  пункт меню зникає), без Image fit (завжди Cover), Slides per view,
+  описів, Ken Burns. Фото лише картинки: відео-слайди пропускаються
+  (`render_slider()`; лише відео — повідомлення редактору), сторінка Video
+  схована.
+  - Поля (`includes/settings-fields/layout-lanes.php`, блок Layout → **Lanes**
+    першим): Rows / Columns, Number of lanes (1–8, на пристрій, за замовч. 4),
+    Speed px/s (40), Scroll direction першої смуги (назви для колонок — як
+    у Continuous scroll), Neighbours the other way (за замовч. так), Tilt
+    −30…30° (на пристрій, за замовч. −8), Pause on hover (своя; не для
+    фону). У Size: Height (спільне), Gap (між фото й між смугами, на
+    пристрій, 16), Image proportions (одні на всі фото: Original / 1:1 / 4:3
+    / 3:2 / 16:9 / 3:4 / 9:16, за замовч. 4:3; `lanes_ratio()`).
+  - Look (радіуси, рамка, градієнт, Zoom on hover, тінь — і у фоні,
+    `SHADOW_BACKGROUND_EFFECTS`) і Background — спільні: фото рендерить та
+    сама `render_slide()`, правила `frontend.css` діють як є.
+  - Розмітка (`trait-wp-swiper-render-lanes.php`): порожня сцена + усі фото
+    один раз у `<template>`. `lanes.js`: смуг стільки, скільки задано,
+    ділять блок упоперек; сцена повернута на Tilt і завбільшки з «рамку»
+    блоку в її осях (W·cos+H·sin), з додатковими смугами з обох боків —
+    кути блоку ніколи не порожні. Фото по смугах: кожній свої (по черзі),
+    якщо їх вистачає на видиму довжину смуги, інакше кожній усі, сусідні —
+    з іншого фото. Набір повторюється, доки не покриє смугу + ще один;
+    трек їде на довжину набору (Web Animations, лінійно, без кінця) —
+    наступна копія стає точно на місце першої, стрибка немає. Пауза під
+    курсором, поза екраном і поки відкрито лайтбокс; reduce motion — стоять.
+    Після зміни розміру перебудова з тієї ж точки циклу. Копії — `aria-hidden`.
+    Роздільників (як у Continuous scroll) немає — на прохання.
+  - Тести: `tests/test-lanes.php`.
 
 ## Безпека (огляд 2026-10-30)
 
@@ -895,7 +927,8 @@
     слайдерів (`needs_swiper()`, не Collage/Art) ще Swiper, `slider.js`
     (deps `swiper`, `wp-swiper`) і `slider.css` (dep `wp-swiper`), для
     ефекту Thumbnails ще `thumbs.css` (dep `wp-swiper-slider`).
-    `enqueue_collage()` — `collage.js`/`.css`;
+    `enqueue_collage()` — `collage.js`/`.css`; `enqueue_lanes()` —
+    `lanes.js`/`.css` (deps `wp-swiper`, без Swiper);
   - CSS сайту, як і JS: `frontend.css` — спільне для слайдерів, колажу й Art
     (база, відео, підписи, описи — їх показує й Art, лайтбокс, фон, рамка й
     тінь фото); `slider.css` — лише слайдери (marquee, Expand, ефекти,

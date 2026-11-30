@@ -11,6 +11,7 @@ require_once __DIR__ . '/trait-wp-swiper-render-assets.php';
 require_once __DIR__ . '/trait-wp-swiper-render-config.php';
 require_once __DIR__ . '/trait-wp-swiper-render-media.php';
 require_once __DIR__ . '/trait-wp-swiper-render-collage.php';
+require_once __DIR__ . '/trait-wp-swiper-render-lanes.php';
 
 class WP_Swiper_Render {
 
@@ -18,6 +19,7 @@ class WP_Swiper_Render {
 	use WP_Swiper_Render_Config;
 	use WP_Swiper_Render_Media;
 	use WP_Swiper_Render_Collage;
+	use WP_Swiper_Render_Lanes;
 
 	const SHORTCODE = 'wp_swiper';
 
@@ -150,8 +152,26 @@ class WP_Swiper_Render {
 			return WP_Swiper_Art::render( $post_id, $slides, $settings, $class );
 		}
 
+		// Lanes: photos only (a video would have to play in every copy of it
+		// the lanes repeat); none left, nothing to show.
+		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
+			$slides = array_filter(
+				$slides,
+				function ( $slide ) {
+					return ! $slide['video'];
+				}
+			);
+			if ( ! $slides ) {
+				return current_user_can( WP_Swiper_Roles::EDIT )
+					? '<p class="wp-swiper-notice">' . esc_html__( 'WP Swiper: Lanes show photos only, and this slider has none.', 'wp-swiper' ) . '</p>'
+					: '';
+			}
+		}
+
 		if ( WP_Swiper_Settings::is_collage( $settings ) ) {
 			self::enqueue_collage();
+		} elseif ( WP_Swiper_Settings::is_lanes( $settings ) ) {
+			self::enqueue_lanes();
 		} else {
 			self::enqueue( self::needs_swiper( $settings ), WP_Swiper_Settings::is_thumbs( $settings ) );
 		}
@@ -176,7 +196,9 @@ class WP_Swiper_Render {
 
 		// Collage: not a slider. Its places crop their photos (they keep their
 		// size whatever photo comes in) and it has no controls of its own.
-		if ( WP_Swiper_Settings::is_collage( $settings ) ) {
+		// Lanes: not a slider either; every photo cropped to its lane's
+		// proportions, no controls (lanes.js moves them on its own).
+		if ( WP_Swiper_Settings::is_collage( $settings ) || WP_Swiper_Settings::is_lanes( $settings ) ) {
 			$settings['direction']  = 'horizontal';
 			$settings['image_fit']  = 'cover';
 			$settings['navigation'] = false;
@@ -570,6 +592,15 @@ class WP_Swiper_Render {
 		if ( $collage ) {
 			$style[] = '--wp-swiper-collage-speed:' . (int) $settings['collage_swap_speed'] . 'ms';
 		}
+		// Lanes: rows or columns (lanes.css), every photo's proportions (none:
+		// each its own, --wp-swiper-img-ratio on it).
+		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
+			$classes[]  = 'wp-swiper--lanes-' . ( 'columns' === $settings['lanes_orientation'] ? 'columns' : 'rows' );
+			$lane_ratio = WP_Swiper_Settings::lanes_ratio( $settings );
+			if ( $lane_ratio > 0 ) {
+				$style[] = '--wp-swiper-lanes-ratio:' . $lane_ratio;
+			}
+		}
 
 		// The outer block's own attributes (both markups): its id, if any (Custom),
 		// and with Background the class of the block it fills.
@@ -583,6 +614,9 @@ class WP_Swiper_Render {
 
 		if ( $collage ) {
 			return self::collage( $slides, $settings, $attrs );
+		}
+		if ( WP_Swiper_Settings::is_lanes( $settings ) ) {
+			return self::lanes( $slides, $settings, $attrs );
 		}
 
 		$count             = count( $slides );

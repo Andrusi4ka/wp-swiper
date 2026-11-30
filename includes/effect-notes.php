@@ -66,6 +66,13 @@ return array(
 			__( 'The strip in the lightbox too', 'wp-swiper' ),
 			__( 'Ken Burns zoom, zoom on hover, gradient', 'wp-swiper' ),
 		),
+		'lanes'     => array(
+			__( 'Rows or columns of photos, each moving on its own without stopping, in a loop', 'wp-swiper' ),
+			__( 'Neighbouring lanes the other way; the number of lanes, gap and tilt per device', 'wp-swiper' ),
+			__( 'The whole of them tilted, the block always filled; one proportion for all photos or their own', 'wp-swiper' ),
+			__( 'Pause on hover; photos only (video slides are left out)', 'wp-swiper' ),
+			__( 'Image shadow, zoom on hover, gradient; can be a background', 'wp-swiper' ),
+		),
 		'collage'   => array(
 			__( 'Templates, Grid, Justified rows, Masonry, Random mosaic, Scattered, Freeform, Overlap', 'wp-swiper' ),
 			__( 'The other photos swap in, one place at a time', 'wp-swiper' ),

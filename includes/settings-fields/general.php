@@ -26,6 +26,9 @@ return array(
 			'creative'  => __( 'Creative', 'wp-swiper' ),
 			// One slide at a time, picked from a strip of thumbnails.
 			'thumbs'    => __( 'Thumbnails', 'wp-swiper' ),
+			// Not a slider either: rows or columns of photos, each moving on its
+			// own in a loop (lanes.js, lanes.css; render: trait-wp-swiper-render-lanes.php).
+			'lanes'     => __( 'Lanes', 'wp-swiper' ),
 			// Not a slider: the photos placed together, the others swapped in.
 			'collage'   => __( 'Collage', 'wp-swiper' ),
 			// Not a slider either: photos in a shape of its own (its Style),

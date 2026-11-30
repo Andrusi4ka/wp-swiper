@@ -42,6 +42,7 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 			'slide'     => 'space_between',
 			'coverflow' => 'space_between',
 			'collage'   => 'collage_gap',
+			'lanes'     => 'lanes_gap',
 			'art'       => 'art_gap',
 			'text-mask' => 'text_mask_gap',
 		);
@@ -51,7 +52,7 @@ class Test_WP_Swiper_Settings extends WP_Swiper_TestCase {
 			// Size right after the effect's main block (Fade has none: first).
 			$at = array_search( 'size', $names, true );
 			$this->assertNotFalse( $at, $effect );
-			$this->assertSame( array(), array_diff( array_slice( $names, 0, $at ), array( 'effect', 'arrangement', 'art' ) ), $effect );
+			$this->assertSame( array(), array_diff( array_slice( $names, 0, $at ), array( 'effect', 'lanes', 'arrangement', 'art' ) ), $effect );
 			// In it first the Height, then the Gap, then Art's Alignment.
 			$size   = $layout['size'];
 			$height = isset( $heights[ $effect ] ) ? $heights[ $effect ] : 'height';

@@ -537,6 +537,9 @@
 			var marquee = slide && $( '#wp-swiper-marquee' ).is( ':checked' );
 			// Collage: not a slider; its places crop their photos (render.php does the same).
 			var collage = effect === 'collage';
+			// Lanes: not a slider either; photos cropped to the lanes' proportions,
+			// moving on their own (render.php does the same).
+			var lanes = effect === 'lanes';
 			// The block's background: behind its content, it plays on its own.
 			var background = BACKGROUND_EFFECTS.indexOf( effect ) !== -1 && $( '#wp-swiper-background' ).is( ':checked' );
 			var still = marquee || background;
@@ -554,7 +557,7 @@
 			lockHeight( background );
 			lockLightbox( hasLinks() || background );
 			// A background crops its images to fill the block.
-			lockFit( autoWidth || collage || background );
+			lockFit( autoWidth || collage || lanes || background );
 			// After the locks on the Controls fields (see syncControls).
 			syncControls( effect );
 
@@ -562,7 +565,7 @@
 
 			// Before reading Direction: locked, it shows the fixed value.
 			// Fading slides: the Fade effect, or Thumbnails with the Fade transition.
-			var fixedDirection = effect === 'fade' || collage || effect === 'art' || effect === 'text-mask' || ( effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );
+			var fixedDirection = effect === 'fade' || collage || lanes || effect === 'art' || effect === 'text-mask' || ( effect === 'thumbs' && $( '#wp-swiper-thumbs_transition' ).val() === 'fade' );
 			lockDirection( fixedDirection );
 			var vertical = $( '#wp-swiper-direction' ).val() === 'vertical';
 			var cover = $( '#wp-swiper-image_fit' ).val() === 'cover';
@@ -570,7 +573,7 @@
 			// Height says what it measures: the slides, or the whole vertical slider.
 			if ( i18n.heightLabels ) {
 				field( 'height' ).find( '.wp-swiper-field__head label' ).text(
-					collage ? i18n.heightLabels.collage : ( vertical ? i18n.heightLabels.vertical : ( effect === 'thumbs' ? i18n.heightLabels.thumbs : i18n.heightLabels.horizontal ) )
+					collage ? i18n.heightLabels.collage : lanes ? i18n.heightLabels.lanes : ( vertical ? i18n.heightLabels.vertical : ( effect === 'thumbs' ? i18n.heightLabels.thumbs : i18n.heightLabels.horizontal ) )
 				);
 			}
 			lockThumbsPerView( effect === 'thumbs' && thumbsHeightEverywhere() );
@@ -603,7 +606,7 @@
 			// "Width from image" replaces the count, and effects that always show one
 			// slide have none (render.php ignores it there); it is also the visible
 			// slides count of the wider active slide layout. Groups only where steps are slides.
-			field( 'slides_per_view' ).toggle( ! autoWidth && ! single );
+			field( 'slides_per_view' ).toggle( ! autoWidth && ! single && ! lanes );
 			field( 'slides_per_group' ).toggle( slide && ! marquee && ! expand );
 			field( 'marquee_speed' ).toggle( marquee );
 			field( 'marquee_direction' ).toggle( marquee );
@@ -615,6 +618,19 @@
 						this.textContent = directionNames[ this.value ];
 					}
 				} );
+			}
+			// Lanes: the first lane's way named for rows or columns (up or down);
+			// its Pause on hover not for a background (no pointer reaches it).
+			if ( i18n.marqueeDirections ) {
+				var laneNames = i18n.marqueeDirections[ $( '#wp-swiper-lanes_orientation' ).val() === 'columns' ? 'vertical' : 'horizontal' ];
+				$( '#wp-swiper-lanes_direction option' ).each( function () {
+					if ( laneNames[ this.value ] ) {
+						this.textContent = laneNames[ this.value ];
+					}
+				} );
+			}
+			if ( background ) {
+				field( 'lanes_pause' ).hide();
 			}
 			// Its separator: the image to pick, the size, an image's rotation and the dot's color once chosen.
 			var separator = marquee ? $( '#wp-swiper-marquee_separator' ).val() : 'none';
@@ -706,11 +722,12 @@
 
 			// Video: its page (menu item) only while some slide is a video.
 			var hasVideo = $list.find( '.wp-swiper-slide--video' ).length > 0;
+			// Not for Lanes, which leave the videos out (photos only).
 			VIDEO_FIELDS.forEach( function ( name ) {
-				field( name ).toggle( hasVideo );
+				field( name ).toggle( hasVideo && ! lanes );
 			} );
 			// Lightbox: video slides in it, while there are some.
-			field( 'lightbox_videos' ).toggle( hasVideo && $( '#wp-swiper-lightbox' ).is( ':checked' ) );
+			field( 'lightbox_videos' ).toggle( hasVideo && ! lanes && $( '#wp-swiper-lightbox' ).is( ':checked' ) );
 			lockVideoAutoplay( background );
 			lockVideoMuted( background );
 			var videoAutoplay = $( '#wp-swiper-video_autoplay' ).is( ':checked' );
@@ -757,7 +774,7 @@
 			// background (WP_Swiper_Settings::can_describe()); the page is greyed
 			// otherwise, and while no slide has one.
 			// Art: always under it (Direction does not apply).
-			var describable = effect === 'art' || effect === 'text-mask' || ( ! vertical && ! background && ! marquee && ! collage );
+			var describable = effect === 'art' || effect === 'text-mask' || ( ! vertical && ! background && ! marquee && ! collage && ! lanes );
 			// Captions: none as a background either (WP_Swiper_Settings::can_caption());
 			// the Caption page is greyed then, as while no slide has one.
 			shared.captionsShown = ! background;
@@ -837,8 +854,8 @@
 			}
 			field( 'slide_ratio_custom' ).toggle( ratioOn.indexOf( 'custom' ) !== -1 );
 			field( 'slide_distribution' ).toggle( ratioOn.length > 0 );
-			// Its places always crop their photos (Cover): no Image fit.
-			field( 'image_fit' ).toggle( ! collage );
+			// Its places always crop their photos (Cover): no Image fit; nor in Lanes.
+			field( 'image_fit' ).toggle( ! collage && ! lanes );
 			field( 'collage_count' ).toggle( collageUses( [ 'grid', 'justified', 'masonry', 'random', 'scatter', 'freeform', 'overlap' ] ) );
 			field( 'collage_columns' ).toggle( collageUses( [ 'grid', 'masonry' ] ) );
 			field( 'collage_row_height' ).toggle( collageUses( [ 'justified' ] ) );
@@ -871,8 +888,12 @@
 				field( name ).toggle( swapping );
 			} );
 			// A class of its own, over the toggles above (which keep their say for the
-			// other effects): of the Controls page a Collage uses Photo swapping only.
-			$( '#wp-swiper-page-controls .wp-swiper-field' ).not( '[data-effects~="collage"]' ).toggleClass( 'is-not-applicable', collage );
+			// other effects): of the Controls page a Collage uses Photo swapping only,
+			// Lanes none of it (they move on their own, their Pause on hover is theirs).
+			var $controlFields = $( '#wp-swiper-page-controls .wp-swiper-field' ).removeClass( 'is-not-applicable' );
+			if ( collage || lanes ) {
+				$controlFields.not( '[data-effects~="' + effect + '"]' ).addClass( 'is-not-applicable' );
+			}
 
 			// Art: the preview says its photos swap by dragging.
 			$( '.wp-swiper-preview__hint[data-effect="art"]' ).prop( 'hidden', effect !== 'art' && ! ( effect === 'text-mask' && $( '#wp-swiper-text_mask_photos' ).val() === 'each' ) );
