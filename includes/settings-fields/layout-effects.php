@@ -552,4 +552,42 @@ return array(
 		'step'    => 5,
 		'range'   => array( 10, 100 ),
 	),
+	// The slides' buttons (Slide info → Button), the Button page of the menu:
+	// where they sit and when they show. The Slide effect only (user's choice,
+	// 2026-11-30); each effect keeps its own values, as Layout's.
+	'button_position'       => array(
+		'section'    => 'layout',
+		'panel'      => 'button',
+		'effects'    => array( 'slide' ),
+		'label'      => __( 'Button position', 'wp-swiper' ),
+		'type'       => 'select',
+		'responsive' => true,
+		'default'    => 'bottom-left',
+		'choices'    => array(
+			'caption'       => __( 'In a row with the caption', 'wp-swiper' ),
+			'top-left'      => __( 'Top left', 'wp-swiper' ),
+			'top'           => __( 'Top center', 'wp-swiper' ),
+			'top-right'     => __( 'Top right', 'wp-swiper' ),
+			'left'          => __( 'Middle left', 'wp-swiper' ),
+			'center'        => __( 'Center', 'wp-swiper' ),
+			'right'         => __( 'Middle right', 'wp-swiper' ),
+			'bottom-left'   => __( 'Bottom left', 'wp-swiper' ),
+			'bottom'        => __( 'Bottom center', 'wp-swiper' ),
+			'bottom-right'  => __( 'Bottom right', 'wp-swiper' ),
+		),
+		'help'       => __( 'Where each slide’s button sits on its slide. In a row with the caption: beside the slide’s caption, where the Caption page places it; a slide without a caption: at the caption’s place.', 'wp-swiper' ),
+	),
+	'button_show'           => array(
+		'section' => 'layout',
+		'panel'   => 'button',
+		'effects' => array( 'slide' ),
+		'label'   => __( 'Show the button', 'wp-swiper' ),
+		'type'    => 'select',
+		'default' => 'always',
+		'choices' => array(
+			'always' => __( 'Always', 'wp-swiper' ),
+			'hover'  => __( 'On hover', 'wp-swiper' ),
+		),
+		'help'    => __( 'On hover: the button appears while the pointer is over its slide. On touch screens it always shows.', 'wp-swiper' ),
+	),
 );

@@ -22,6 +22,15 @@
 		shared.showColor = showColor;
 		shared.readColor = readColor;
 		shared.syncColorPicks = syncColorPicks;
+		// A swatch without a field of its own (a slide button's colors): set it, read it.
+		shared.setPickColor = function ( $pick, value ) {
+			var color = parseColor( value ) || pickDefault( $pick );
+			setColor( $pick, color.hex, color.alpha );
+			pickrShow( $pick );
+		};
+		shared.pickValue = function ( $pick ) {
+			return colorValue( $pick.data( 'hex' ), $pick.data( 'alpha' ) );
+		};
 
 		/*
 		 * Every color field (color_pick() in class-wp-swiper-admin.php): a

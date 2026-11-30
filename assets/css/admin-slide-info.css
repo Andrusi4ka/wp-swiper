@@ -333,3 +333,330 @@ body.wp-swiper-modal-open {
 	display: none;
 }
 
+
+/* The Button tab (WP_Swiper_Admin_Button): its blocks one under another,
+   scrolled inside the window (it keeps its size from tab to tab). */
+#wp-swiper-slide-modal .wp-swiper-modal__button {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+#wp-swiper-slide-modal .wp-swiper-modal__button[hidden] {
+	display: none;
+}
+
+.wp-swiper-button-card {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+	padding: 12px 14px 14px;
+	border: 1px solid #e4e4e4;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.wp-swiper-button-card__title {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #50575e;
+}
+
+/* Text and Link take the whole row; the switches too. */
+.wp-swiper-button-card > .wp-swiper-modal__new-tab,
+.wp-swiper-button-card > .wp-swiper-button-field:has(input[type="text"]),
+.wp-swiper-button-colors,
+.wp-swiper-button-icon-more,
+.wp-swiper-button-card > [data-icon-type="icon"],
+.wp-swiper-button-card > [data-icon-type="image"] {
+	grid-column: 1 / -1;
+}
+
+.wp-swiper-button-note {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.wp-swiper-button-card > .wp-swiper-modal__new-tab {
+	margin-top: 0;
+}
+
+.wp-swiper-button-colors,
+.wp-swiper-button-icon-more {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+}
+
+.wp-swiper-button-icon-more > .wp-swiper-button-field:first-child {
+	grid-column: 1 / -1;
+}
+
+.wp-swiper-button-icon-more[hidden],
+.wp-swiper-button-card > [hidden] {
+	display: none;
+}
+
+.wp-swiper-button-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.wp-swiper-button-field.wp-swiper-modal__new-tab {
+	flex-direction: row;
+}
+
+.wp-swiper-button-field__head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.wp-swiper-button-field__label {
+	font-weight: 600;
+}
+
+.wp-swiper-button-field .wp-swiper-segmented {
+	align-self: stretch;
+}
+
+/* Each choice as wide as its word (Underline in a half row). */
+.wp-swiper-button-field .wp-swiper-segmented__btn {
+	flex: 1 0 auto;
+	padding-right: 6px;
+	padding-left: 6px;
+	white-space: nowrap;
+}
+
+.wp-swiper-button-devices .wp-swiper-modal__size-field select {
+	width: 100%;
+	max-width: none;
+}
+
+/* Background and Corners: tiles, each a small drawing of the button (as WP
+   Banner's). They take the whole row. */
+.wp-swiper-button-card > .wp-swiper-button-field--tiles {
+	grid-column: 1 / -1;
+}
+
+.wp-swiper-button-choices {
+	display: flex;
+	gap: 8px;
+}
+
+.wp-swiper-button-choice {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	min-height: 64px;
+	padding: 10px;
+	border: 1px solid #8c8f94;
+	border-radius: 2px;
+	background: #fff;
+	color: #3c434a;
+	font: inherit;
+	cursor: pointer;
+}
+
+.wp-swiper-button-choice[aria-pressed="true"] {
+	border-color: var(--wp-swiper-accent, #2271b1);
+	box-shadow: 0 1px 4px rgba(34, 113, 177, .2);
+}
+
+.wp-swiper-button-choice:hover:not(:disabled) {
+	border-color: var(--wp-swiper-accent, #2271b1);
+}
+
+.wp-swiper-button-choice:focus-visible {
+	outline: 2px solid var(--wp-swiper-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+.wp-swiper-button-choice:disabled {
+	cursor: default;
+}
+
+.wp-swiper-button-choice__sample {
+	display: inline-flex;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 36px;
+	padding: 6px;
+	background: #f2f2f2;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.wp-swiper-button-choice__sample--rounded {
+	border-radius: 5px;
+}
+
+.wp-swiper-button-choice__sample--round {
+	border-radius: 35px;
+}
+
+.wp-swiper-button-choice__sample--bordered {
+	border-width: 2px;
+	border-style: solid;
+	border-color: #d2d2d2;
+	background: transparent;
+}
+
+.wp-swiper-button-choice__sample--underline {
+	border-bottom-width: 3px;
+	border-bottom-style: solid;
+	border-bottom-color: #8c8f94;
+	background: transparent;
+}
+
+/* A setting that does nothing now: greyed, its value kept. */
+.wp-swiper-button-field.is-disabled {
+	opacity: .45;
+}
+
+/* The icon's or image's picture, its name and Choose / Change. */
+.wp-swiper-button-picker {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.wp-swiper-button-picker__thumb {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	overflow: hidden;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+}
+
+.wp-swiper-button-picker__thumb svg {
+	width: 22px;
+	height: 22px;
+}
+
+.wp-swiper-button-picker__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.wp-swiper-button-picker__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-transform: capitalize;
+}
+
+.wp-swiper-button-field .description {
+	margin: 0;
+}
+
+/* The icon picker (a dialog over the window, as WP Banner's). */
+.wp-swiper-icon-picker {
+	width: min(760px, calc(100vw - 40px));
+	max-height: min(640px, calc(100vh - 40px));
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+
+.wp-swiper-icon-picker[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.wp-swiper-icon-picker::backdrop {
+	background: rgba(0, 0, 0, .45);
+}
+
+.wp-swiper-icon-picker__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #e4e4e4;
+}
+
+.wp-swiper-icon-picker__search {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wp-swiper-icon-picker__close {
+	position: static;
+}
+
+.wp-swiper-icon-picker__grid {
+	display: grid;
+	flex: 1 1 auto;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 6px;
+	min-height: 200px;
+	padding: 12px 16px;
+	overflow-y: auto;
+}
+
+.wp-swiper-icon-picker__icon {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 4px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: none;
+	color: #1d2327;
+	cursor: pointer;
+}
+
+.wp-swiper-icon-picker__icon:hover,
+.wp-swiper-icon-picker__icon:focus-visible {
+	border-color: #dcdcde;
+	background: #f6f7f7;
+}
+
+.wp-swiper-icon-picker__icon.is-chosen {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+
+.wp-swiper-icon-picker__icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.wp-swiper-icon-picker__label {
+	max-width: 100%;
+	overflow: hidden;
+	font-size: 11px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.wp-swiper-icon-picker__note {
+	margin: 0;
+	padding: 8px 16px 12px;
+	color: #646970;
+	font-size: 12px;
+}

@@ -11,6 +11,7 @@ require_once __DIR__ . '/trait-wp-swiper-admin-slides.php';
 require_once __DIR__ . '/trait-wp-swiper-admin-controls.php';
 require_once __DIR__ . '/trait-wp-swiper-admin-fields.php';
 require_once __DIR__ . '/trait-wp-swiper-admin-list.php';
+require_once __DIR__ . '/trait-wp-swiper-admin-button.php';
 
 class WP_Swiper_Admin {
 
@@ -18,6 +19,7 @@ class WP_Swiper_Admin {
 	use WP_Swiper_Admin_Controls;
 	use WP_Swiper_Admin_Fields;
 	use WP_Swiper_Admin_List;
+	use WP_Swiper_Admin_Button;
 
 	const NONCE = 'wp_swiper_save';
 
@@ -43,6 +45,7 @@ class WP_Swiper_Admin {
 	const SCRIPTS = array(
 		'wp-swiper-admin-slides'     => 'admin-slides.js',
 		'wp-swiper-admin-slide-info' => 'admin-slide-info.js',
+		'wp-swiper-admin-slide-button' => 'admin-slide-button.js',
 		'wp-swiper-admin-colors'     => 'admin-colors.js',
 		'wp-swiper-admin-pages'      => 'admin-pages.js',
 		'wp-swiper-admin-box'        => 'admin-box.js',
@@ -114,6 +117,30 @@ class WP_Swiper_Admin {
 					// An image setting (the continuous scroll's separator).
 					'imageTitle'   => __( 'Choose an image', 'wp-swiper' ),
 					'imageButton'  => __( 'Use this image', 'wp-swiper' ),
+					// A slide button's Icon (admin-slide-button.js): Font Awesome Free's list
+					// (assets/icons, loaded when its picker first opens) and the picker's words.
+					'buttonIcons'  => array(
+						'url'     => WP_SWIPER_URL . 'assets/icons/fontawesome.json',
+						'version' => wp_swiper_asset_version( 'assets/icons/fontawesome.json' ),
+					),
+					'iconPicker'   => array(
+						'title'    => __( 'Choose an icon', 'wp-swiper' ),
+						'search'   => __( 'Search icons, e.g. arrow, cart, phone', 'wp-swiper' ),
+						'all'      => __( 'All', 'wp-swiper' ),
+						'solid'    => __( 'Solid', 'wp-swiper' ),
+						'regular'  => __( 'Regular', 'wp-swiper' ),
+						'brands'   => __( 'Brands', 'wp-swiper' ),
+						'close'    => __( 'Close', 'wp-swiper' ),
+						'loading'  => __( 'Loading the icons…', 'wp-swiper' ),
+						'failed'   => __( 'The icons could not be loaded. Reload the page and try again.', 'wp-swiper' ),
+						'none'     => __( 'No icons found.', 'wp-swiper' ),
+						/* translators: 1: number shown, 2: number found. */
+						'first'    => __( 'The first %1$d of %2$d icons: search to find others.', 'wp-swiper' ),
+						'choose'   => __( 'Choose', 'wp-swiper' ),
+						'change'   => __( 'Change', 'wp-swiper' ),
+						'imageTitle'  => __( 'Choose the button\'s image', 'wp-swiper' ),
+						'imageButton' => __( 'Use this image', 'wp-swiper' ),
+					),
 					/* translators: %d: slide number. */
 					'slideNumber'  => __( 'Slide %d', 'wp-swiper' ),
 					'copied'      => __( 'Copied!', 'wp-swiper' ),
@@ -286,7 +313,7 @@ class WP_Swiper_Admin {
 		foreach ( $pages as $page => $meta ) {
 			// The section of its fields: Layout's per-effect values are found by it
 			// (the Thumbnails page holds Layout fields too); none for Advanced's.
-			$section = $fields[ $keys[ $page ][0] ]['section'];
+			$section = $keys[ $page ] ? $fields[ $keys[ $page ][0] ]['section'] : 'advanced';
 			printf(
 				'<fieldset class="wp-swiper-settings__section wp-swiper-page" id="wp-swiper-page-%1$s" data-page="%1$s"%2$s%3$s><legend>%4$s</legend>',
 				esc_attr( $page ),

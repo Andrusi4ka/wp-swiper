@@ -1203,7 +1203,7 @@
 			SHADOW_EFFECTS: SHADOW_EFFECTS,
 			SHADOW_BACKGROUND_EFFECTS: SHADOW_BACKGROUND_EFFECTS
 		};
-		[ 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'focus', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' ].forEach( function ( name ) {
+		[ 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'slideButton', 'focus', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' ].forEach( function ( name ) {
 			parts[ name ]( shared );
 		} );
 	} );

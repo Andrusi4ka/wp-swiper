@@ -16,8 +16,8 @@ test( 'opens: the slides, the menu and the preview, no errors', async ( { page }
 		files: [].map.call( document.querySelectorAll( 'script[src*="/' + dir + '/assets/js/admin"]' ), ( s ) => s.src.replace( /.*\/assets\/js\/|\?.*/g, '' ) ).sort(),
 		parts: Object.keys( window.wpSwiperEditor.parts ).sort(),
 	} ), path.basename( path.resolve( __dirname, '../..' ) ) );
-	expect( loaded.files ).toEqual( [ 'admin-box.js', 'admin-colors.js', 'admin-frame.js', 'admin-pages.js', 'admin-preview.js', 'admin-slide-info.js', 'admin-slides.js', 'admin.js' ] );
-	expect( loaded.parts ).toEqual( [ 'box', 'colors', 'fields', 'focus', 'frame', 'head', 'pages', 'preview', 'slideFonts', 'slideInfo', 'slides', 'tail' ] );
+	expect( loaded.files ).toEqual( [ 'admin-box.js', 'admin-colors.js', 'admin-frame.js', 'admin-pages.js', 'admin-preview.js', 'admin-slide-button.js', 'admin-slide-info.js', 'admin-slides.js', 'admin.js' ] );
+	expect( loaded.parts ).toEqual( [ 'box', 'colors', 'fields', 'focus', 'frame', 'head', 'pages', 'preview', 'slideButton', 'slideFonts', 'slideInfo', 'slides', 'tail' ] );
 	// One settings page in view at a time.
 	await openPage( page, 'layout' );
 	await expect( page.locator( '#wp-swiper-page-controls' ) ).toBeHidden();
@@ -140,6 +140,9 @@ test( 'Slide info: a caption written, kept in the slide, its tab marked', async 
 	await page.locator( '.wp-swiper-slide__edit' ).first().click();
 	await page.click( '#wp-swiper-modal-tab-link' );
 	await expect( page.locator( '#wp-swiper-modal-panel-link' ) ).toBeVisible();
+	await page.click( '#wp-swiper-modal-tab-button' );
+	await expect( page.locator( '#wp-swiper-modal-panel-button' ) ).toBeVisible();
+	await expect( page.locator( '#wp-swiper-modal-panel-link' ) ).toBeHidden();
 	await page.click( '.wp-swiper-modal__cancel' );
 	expect( errors ).toEqual( [] );
 } );

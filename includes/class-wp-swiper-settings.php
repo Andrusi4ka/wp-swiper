@@ -13,6 +13,7 @@ require_once __DIR__ . '/trait-wp-swiper-settings-sanitize.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-text.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-media.php';
 require_once __DIR__ . '/trait-wp-swiper-settings-box.php';
+require_once __DIR__ . '/trait-wp-swiper-settings-button.php';
 
 class WP_Swiper_Settings {
 
@@ -21,8 +22,26 @@ class WP_Swiper_Settings {
 	use WP_Swiper_Settings_Text;
 	use WP_Swiper_Settings_Media;
 	use WP_Swiper_Settings_Box;
+	use WP_Swiper_Settings_Button;
 
 	const POST_TYPE     = 'wp_swiper';
+
+	/**
+	 * A slide's button (Slide info → Button, as WP Banner's Button element;
+	 * see WP_Swiper_Settings_Button): its Background, Corners, the preset
+	 * Sizes (padding, height, font size) and the links it takes.
+	 */
+	const BUTTON_STYLES    = array( 'filled', 'bordered', 'underline' );
+	const BUTTON_SHAPES    = array( 'square', 'rounded', 'round' );
+	const BUTTON_SIZES     = array(
+		'extra-small' => array( '5px 10px', '28px', '11px' ),
+		'small'       => array( '5px 14px', '36px', '12px' ),
+		'default'     => array( '5px 20px', '42px', '13px' ),
+		'large'       => array( '5px 28px', '48px', '14px' ),
+		'extra-large' => array( '5px 40px', '56px', '16px' ),
+	);
+	const BUTTON_PROTOCOLS = array( 'http', 'https', 'mailto', 'tel' );
+	const BUTTON_ICON_TYPES = array( 'none', 'icon', 'image' );
 
 	/**
 	 * Who always may do everything with WP Swiper and alone sets what the
@@ -727,6 +746,9 @@ class WP_Swiper_Settings {
 			'caption'     => array( __( 'Caption', 'wp-swiper' ), 'dashicons-editor-textcolor' ),
 			// The slides' descriptions under the slider.
 			'description' => array( __( 'Description', 'wp-swiper' ), 'dashicons-text-page' ),
+			// The slides' buttons: where they are and when they show (Slide effect
+			// only, its menu item too; each slide's button itself: Slide info → Button).
+			'button'      => array( __( 'Button', 'wp-swiper' ), 'dashicons-button' ),
 			// Video slides (its menu item shows while the slider has one).
 			'video'       => array( __( 'Video', 'wp-swiper' ), 'dashicons-video-alt3' ),
 			// The outer block's class and id.

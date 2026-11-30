@@ -76,12 +76,13 @@ trait WP_Swiper_Admin_Slides {
 					<button type="button" class="wp-swiper-modal__close" aria-label="<?php esc_attr_e( 'Close', 'wp-swiper' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
 				</div>
 				<?php
-				// Its three parts, one tab each (admin.js switches them; Caption on
+				// Its parts, one tab each (admin.js switches them; Caption on
 				// opening). A dot on a tab: that part has something in it.
 				$tabs = array(
 					'caption'     => __( 'Caption', 'wp-swiper' ),
 					'description' => __( 'Description', 'wp-swiper' ),
 					'link'        => __( 'Link', 'wp-swiper' ),
+					'button'      => __( 'Button', 'wp-swiper' ),
 				);
 				?>
 				<div class="wp-swiper-modal__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Slide info', 'wp-swiper' ); ?>">
@@ -120,6 +121,11 @@ trait WP_Swiper_Admin_Slides {
 							<input type="checkbox" id="wp-swiper-new-tab-input">
 							<?php esc_html_e( 'Open in a new tab', 'wp-swiper' ); ?>
 						</label>
+					</div>
+					<?php // The slide's button: Content, Button style, Icon (WP_Swiper_Admin_Button). ?>
+					<div class="wp-swiper-modal__section wp-swiper-modal__button" id="wp-swiper-modal-panel-button" role="tabpanel" data-tab="button" aria-labelledby="wp-swiper-modal-tab-button" hidden>
+						<h3 class="wp-swiper-modal__label screen-reader-text"><?php esc_html_e( 'Button', 'wp-swiper' ); ?></h3>
+						<?php self::button_panel(); ?>
 					</div>
 				</div>
 				<div class="wp-swiper-modal__foot">
@@ -191,6 +197,8 @@ trait WP_Swiper_Admin_Slides {
 		$description = isset( $slide['description'] ) ? (string) $slide['description'] : '';
 		$link        = isset( $slide['link'] ) ? (string) $slide['link'] : '';
 		$position    = isset( $slide['position'] ) ? WP_Swiper_Settings::sanitize_position( $slide['position'] ) : '';
+		// Its button, checked again; none: a slide saved before buttons existed.
+		$button      = ! empty( $slide['button'] ) ? WP_Swiper_Settings::sanitize_button( $slide['button'] ) : array();
 
 		$embed      = ! $template && ! empty( $slide['embed'] ) ? WP_Swiper_Settings::parse_embed( $slide['embed'] ) : false;
 		$video      = ! $template && ( $embed || WP_Swiper_Settings::is_video( $slide['id'] ) );
@@ -271,13 +279,16 @@ trait WP_Swiper_Admin_Slides {
 			<input type="hidden" name="wp_swiper_slides[description_color][]" value="<?php echo esc_attr( isset( $slide['description_color'] ) ? WP_Swiper_Settings::sanitize_slide_color( $slide['description_color'] ) : '' ); ?>">
 			<input type="hidden" name="wp_swiper_slides[link][]" value="<?php echo esc_attr( $link ); ?>">
 			<input type="hidden" name="wp_swiper_slides[new_tab][]" value="<?php echo empty( $slide['new_tab'] ) ? '0' : '1'; ?>">
-			<?php // Opens the slide's info window (caption, description, link). ?>
+			<?php // Its button, all of it as JSON (WP_Swiper_Settings::sanitize_button()); empty: none set yet. ?>
+			<input type="hidden" name="wp_swiper_slides[button][]" value="<?php echo esc_attr( $button ? (string) wp_json_encode( $button ) : '' ); ?>">
+			<?php // Opens the slide's info window (caption, description, link, button). ?>
 			<button type="button" class="button button-small wp-swiper-slide__edit"><?php esc_html_e( 'Edit', 'wp-swiper' ); ?></button>
 			<?php // What the slide has (admin.js shows them as it changes; a video's link is not used). ?>
 			<span class="wp-swiper-slide__marks">
 				<span class="wp-swiper-slide__mark" data-mark="caption"<?php echo '' !== $caption ? '' : ' hidden'; ?>><?php esc_html_e( 'Caption', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="description"<?php echo '' !== $description ? '' : ' hidden'; ?>><?php esc_html_e( 'Description', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark" data-mark="link"<?php echo '' !== $link && ! $video ? '' : ' hidden'; ?>><?php esc_html_e( 'Link', 'wp-swiper' ); ?></span>
+				<span class="wp-swiper-slide__mark" data-mark="button"<?php echo WP_Swiper_Settings::button_shown( $button ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Button', 'wp-swiper' ); ?></span>
 				<span class="wp-swiper-slide__mark wp-swiper-slide__mark--position" data-mark="position"<?php echo '' !== $position ? '' : ' hidden'; ?>><?php esc_html_e( 'Position', 'wp-swiper' ); ?></span>
 			</span>
 			<?php // The image's own position, "x y" in percent; empty: the slider's Image position. ?>
@@ -317,6 +328,8 @@ trait WP_Swiper_Admin_Slides {
 			// And colors ("#rrggbb", "rgba(r,g,b,a)"), or none: the Caption / Description page's.
 			$caption_color     = null !== $value( 'caption_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'caption_color' ) ) : '';
 			$description_color = null !== $value( 'description_color' ) ? WP_Swiper_Settings::sanitize_slide_color( $value( 'description_color' ) ) : '';
+			// Its button (JSON from the window), checked value by value; none sent: none.
+			$button = null !== $value( 'button' ) && '' !== trim( $value( 'button' ) ) ? WP_Swiper_Settings::sanitize_button( $value( 'button' ) ) : array();
 
 			// A YouTube / Vimeo slide: its link, once it reads as one (anything else
 			// there is ignored: the slide is then its media library item, if any).
@@ -340,6 +353,7 @@ trait WP_Swiper_Admin_Slides {
 					'new_tab'     => false,
 					'poster'      => $poster && wp_attachment_is_image( $poster ) ? $poster : 0,
 					'position'    => '',
+					'button'      => $button,
 				);
 				continue;
 			}
@@ -366,6 +380,8 @@ trait WP_Swiper_Admin_Slides {
 				'poster'      => $poster && wp_attachment_is_image( $poster ) ? $poster : 0,
 				// An image's own position ("Cover"), or none: the slider's.
 				'position'    => ! $video && null !== $value( 'position' ) ? WP_Swiper_Settings::sanitize_position( $value( 'position' ) ) : '',
+				// Its button (its own link, so a video slide may have one too).
+				'button'      => $button,
 			);
 		}
 		return $slides;

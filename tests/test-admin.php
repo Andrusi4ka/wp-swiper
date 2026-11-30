@@ -16,6 +16,12 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => $role ) ) );
 	}
 
+	// The window without its Button tab's blocks (test-button.php checks them):
+	// the counts below are the texts' fields.
+	private function without_button_panel( $html ) {
+		return preg_replace( '#<div class="wp-swiper-button-card">.*(?=<div class="wp-swiper-modal__foot">)#s', '', $html, 1 );
+	}
+
 	private function post_form( $slides, $settings, $nonce = true ) {
 		$_POST = array(
 			'wp_swiper_slides'   => $slides,
@@ -284,6 +290,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		WP_Swiper_Admin::render_slides_box( get_post( $id ) );
 		$html = ob_get_clean();
 
+		$html = $this->without_button_panel( $html );
 		// Size, weight and color side by side under each editor, a label over each field.
 		$this->assertSame( 2, preg_match_all( '#<div class="wp-swiper-modal__text-style">\s*<div class="wp-swiper-modal__size wp-swiper-modal__size--devices" data-prop="(caption|description)_size">#', $html ) );
 		$this->assertSame( 6, substr_count( $html, '<div class="wp-swiper-modal__size-head">' ) );
@@ -318,6 +325,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		foreach ( array( 'description_size', 'description_weight' ) as $prop ) {
 			$this->assertGreaterThan( $description, strpos( $html, 'data-prop="' . $prop . '"' ), $prop );
 		}
+		$html = $this->without_button_panel( $html );
 		// Sizes per device; weights one plain list each (Default, 100–900), no devices.
 		$this->assertSame( 6, substr_count( $html, 'data-device=' ) - substr_count( $html, 'wp-swiper-devices__' ) );
 		$this->assertSame( 2, substr_count( $html, 'class="wp-swiper-modal__weight"' ) );
@@ -372,7 +380,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 		$this->assertStringContainsString( '<input type="checkbox" id="wp-swiper-new-tab-input">', $html );
 	}
 
-	public function test_slide_window_has_a_tab_for_caption_description_and_link() {
+	public function test_slide_window_has_a_tab_for_caption_description_link_and_button() {
 		$this->as_role( 'administrator' );
 		ob_start();
 		WP_Swiper_Admin::render_slides_box( get_post( $this->slider( $this->slides( 1 ) ) ) );
@@ -380,23 +388,23 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 
 		// The tabs, in this order, under the title and over the parts; Caption chosen.
 		$this->assertSame( 1, substr_count( $html, 'class="wp-swiper-modal__tabs" role="tablist"' ) );
-		$this->assertSame( 1, preg_match_all( '#data-tab="(caption|description|link)" aria-controls#', $html, $order ) ? 1 : 0 );
-		$this->assertSame( array( 'caption', 'description', 'link' ), $order[1] );
+		$this->assertSame( 1, preg_match_all( '#data-tab="(caption|description|link|button)" aria-controls#', $html, $order ) ? 1 : 0 );
+		$this->assertSame( array( 'caption', 'description', 'link', 'button' ), $order[1] );
 		$this->assertLessThan( strpos( $html, 'class="wp-swiper-modal__body"' ), strpos( $html, 'wp-swiper-modal__tabs' ) );
 		$this->assertGreaterThan( strpos( $html, 'id="wp-swiper-slide-modal-title"' ), strpos( $html, 'wp-swiper-modal__tabs' ) );
 		$this->assertSame( 1, substr_count( $html, 'aria-selected="true"' ) );
 		$this->assertSame( 1, preg_match( '#data-tab="caption" aria-controls="wp-swiper-modal-panel-caption" aria-selected="true">#', $html ) );
-		$this->assertSame( 2, substr_count( $html, 'aria-selected="false" tabindex="-1"' ) );
+		$this->assertSame( 3, substr_count( $html, 'aria-selected="false" tabindex="-1"' ) );
 		// Each part a panel of its tab: Caption shown, the others hidden at first.
-		foreach ( array( 'caption', 'description', 'link' ) as $tab ) {
+		foreach ( array( 'caption', 'description', 'link', 'button' ) as $tab ) {
 			$this->assertSame( 1, preg_match( '#<div class="wp-swiper-modal__section[^"]*" id="wp-swiper-modal-panel-' . $tab . '" role="tabpanel" data-tab="' . $tab . '" aria-labelledby="wp-swiper-modal-tab-' . $tab . '"( hidden)?>#', $html, $panel ), $tab );
 			$this->assertSame( 'caption' === $tab ? 0 : 1, isset( $panel[1] ) ? 1 : 0, $tab );
 		}
 		// The editors and the link field in their own panels; the old headings for screen readers only.
 		$this->assertLessThan( strpos( $html, 'id="wp-swiper-modal-panel-description"' ), strpos( $html, 'id="wp-swiper-caption-editor"' ) );
 		$this->assertGreaterThan( strpos( $html, 'id="wp-swiper-modal-panel-link"' ), strpos( $html, 'id="wp-swiper-link-input"' ) );
-		$this->assertSame( 3, substr_count( $html, '<h3 class="wp-swiper-modal__label screen-reader-text">' ) );
-		$this->assertSame( 3, substr_count( $html, '<span class="wp-swiper-modal__tab-dot" aria-hidden="true"></span>' ) );
+		$this->assertSame( 4, substr_count( $html, '<h3 class="wp-swiper-modal__label screen-reader-text">' ) );
+		$this->assertSame( 4, substr_count( $html, '<span class="wp-swiper-modal__tab-dot" aria-hidden="true"></span>' ) );
 	}
 
 	public function test_a_video_slide_shows_no_link_mark() {
@@ -979,7 +987,7 @@ class Test_WP_Swiper_Admin extends WP_Swiper_TestCase {
 			$this->assertContains( basename( $path ), WP_Swiper_Admin::SCRIPTS );
 		}
 		// admin.js runs every part, in its order.
-		$this->assertMatchesRegularExpression( "#\[ 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'focus', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' \]\.forEach\( function \( name \) \{\s*parts\[ name \]\( shared \);#", $this->admin_js() );
+		$this->assertMatchesRegularExpression( "#\[ 'head', 'slides', 'slideFonts', 'colors', 'slideInfo', 'slideButton', 'focus', 'fields', 'pages', 'box', 'frame', 'preview', 'tail' \]\.forEach\( function \( name \) \{\s*parts\[ name \]\( shared \);#", $this->admin_js() );
 	}
 
 	public function test_art_opening_text_has_an_editor() {

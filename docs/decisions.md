@@ -724,6 +724,44 @@
     Роздільників (як у Continuous scroll) немає — на прохання.
   - Тести: `tests/test-lanes.php`.
 
+- **Кнопка слайда** (2026-11-30, прохання користувача; ще не випущено):
+  вкладка **Button** у вікні Slide info після Caption, Description, Link —
+  як елемент Button у WP Banner, **без Show on**. Блоки: Content (Text,
+  Link, Open in a new window), Button style (Background
+  Filled / Border / Underline, Corners — не для Underline, Size — пресет
+  для кожного пристрою, Fill / border color, Text color), Icon (None /
+  Font Awesome Free / Image + In the text color; Position, Size і Gap для
+  кожного пристрою). Рішення користувача: **увесь вигляд — свій у кожного
+  слайда** (не спільний для слайдера); **посилання — лише власне поле
+  кнопки**, Link слайда на неї не впливає (тож кнопка є й у відеослайдів).
+  - Зберігається JSON у прихованому `wp_swiper_slides[button][]`
+    (`WP_Swiper_Settings::sanitize_button()`, трейт
+    `trait-wp-swiper-settings-button.php`; поля — `trait-wp-swiper-admin-button.php`;
+    JS — частина `slideButton`, `admin-slide-button.js`). Слайд, у якого
+    кнопку не чіпали, лишається з порожнім значенням.
+  - Іконки: `assets/icons/fontawesome.json` (копія списку WP Banner, 7.3.1),
+    кнопка зберігає SVG іконки (`icon_svg`, «width height|path»,
+    `parse_button_icon()`). Оновлення списку з Settings, як у WP Banner, —
+    ні (не просили).
+  - **Без вмикача** (того ж дня, прохання користувача): кнопка показується,
+    коли має текст або іконку (Icon з вибраною іконкою чи Image з
+    зображенням) — `WP_Swiper_Settings::button_shown()` і `shown()` у JS;
+    Text за замовчуванням порожній.
+  - **Сторінка Button у меню налаштувань** — лише для ефекту Slide (для
+    інших поки не треба, рішення користувача). Поля (section `layout`,
+    panel `button`, effects `slide` — тож свої значення в ефекту, як
+    Layout): **Button position** — селект для кожного пристрою: «In a row
+    with the caption» або одне з дев'яти місць (Top left … Bottom right),
+    за замовчуванням Bottom left; **Show the button** — Always / On hover
+    (на сенсорних екранах завжди). Користувач ще думає над розміщенням —
+    список можна міняти.
+  - Плитки-схеми для Background і Corners (як `buttonChoice()` у WP
+    Banner), Type і Position іконки — перемикачі (як його `segmented()`).
+  - Кроками: поки що налаштування й збереження. **Ще немає:** виведення
+    кнопки на сайті та в прев'ю (зокрема Button position і Show the button),
+    Gradient (є в WP Banner).
+  - Тести: `tests/test-button.php`, `admin.spec.js` «Slide info».
+
 ## Безпека (огляд 2026-10-30)
 
 - Стилі в текстах (підписи, описи, тексти Art): лише `TEXT_STYLES` —

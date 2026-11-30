@@ -154,6 +154,10 @@
 		// for a larger screen, else the slider's (baseFontSizes()); a dot on the
 		// icon of one with its own (as on a responsive setting).
 		function syncFontInherits( $control ) {
+			// A slide button's values per device: its own (admin-slide-button.js).
+			if ( $control.is( '[data-button-devices]' ) ) {
+				return;
+			}
 			var base = baseFontSizes( $control.data( 'prop' ) );
 			var own = '';
 			FONT_DEVICES.forEach( function ( device, i ) {
@@ -263,7 +267,9 @@
 			var marks = {
 				caption: hasText( slideInput( $slide, 'caption' ).val() ),
 				description: hasText( slideInput( $slide, 'description' ).val() ),
-				link: ! $slide.hasClass( 'wp-swiper-slide--video' ) && $.trim( slideInput( $slide, 'link' ).val() ) !== ''
+				link: ! $slide.hasClass( 'wp-swiper-slide--video' ) && $.trim( slideInput( $slide, 'link' ).val() ) !== '',
+				// Its button shown (admin-slide-button.js, a later part).
+				button: shared.slideHasButton ? shared.slideHasButton( $slide ) : false
 			};
 			$slide.find( '.wp-swiper-slide__mark' ).each( function () {
 				this.hidden = ! marks[ $( this ).data( 'mark' ) ];
@@ -325,6 +331,10 @@
 			$( '#wp-swiper-new-tab-input' ).prop( 'checked', slideInput( $slide, 'new_tab' ).val() === '1' );
 			// A video slide has no link (a click on it is the player's).
 			allowLink( ! $slide.hasClass( 'wp-swiper-slide--video' ) );
+			// Its button (admin-slide-button.js, a later part).
+			if ( shared.openButton ) {
+				shared.openButton( $slide );
+			}
 			showTab( 'caption' );
 			$modal.prop( 'hidden', false );
 			$( document.body ).addClass( 'wp-swiper-modal-open' );
@@ -355,11 +365,13 @@
 		var $modalTabs = $modal.find( '.wp-swiper-modal__tab' );
 		var descriptionStarted = false;
 
+		shared.markTabs = markTabs;
 		function markTabs() {
 			var filled = {
 				caption: hasText( editorValue( CAPTION_EDITOR ) ),
 				description: hasText( editorValue( DESCRIPTION_EDITOR ) ),
-				link: $.trim( $( '#wp-swiper-link-input' ).val() ) !== ''
+				link: $.trim( $( '#wp-swiper-link-input' ).val() ) !== '',
+				button: shared.buttonOn ? shared.buttonOn() : false
 			};
 			$modalTabs.each( function () {
 				$( this ).toggleClass( 'has-value', !! filled[ $( this ).data( 'tab' ) ] );
@@ -518,6 +530,9 @@
 					slideInput( shared.$editing, 'link' ).val( $.trim( $( '#wp-swiper-link-input' ).val() ) );
 					slideInput( shared.$editing, 'new_tab' ).val( $( '#wp-swiper-new-tab-input' ).is( ':checked' ) ? '1' : '0' );
 				}
+				if ( shared.applyButton ) {
+					shared.applyButton( shared.$editing );
+				}
 				if ( $replacement ) {
 					shared.$editing = replaceSlide( shared.$editing, $replacement );
 					// The Video page's posters too (it may be a video now, or no longer).
@@ -565,6 +580,10 @@
 			// Not while the editor's own link window is open (Escape closes that).
 			// Nor while the media library is open over it (for a replacement).
 			if ( e.key === 'Escape' && shared.$editing && ! $( '#wp-link-wrap' ).is( ':visible' ) && ! $( '.media-modal' ).is( ':visible' ) ) {
+				// The button's icon picker closes itself (its dialog's own Escape).
+				if ( shared.iconPickerOpen && shared.iconPickerOpen() ) {
+					return;
+				}
 				// An open color picker first.
 				if ( openPickr() ) {
 					closeColorPickers();
