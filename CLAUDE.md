@@ -38,10 +38,11 @@
 
 ## Стан
 
-- Останній реліз **v3.7.3** (2026-11-26): Image border у колажі — власний
-  `border` місця, без лінії фото за рамкою на кутах. Попередній — v3.7.2
-  (2026-11-25): Separator rotation — своя картинка роздільника Continuous
-  scroll крутиться (°/с).
+- Останній реліз **v3.8.0** (2026-11-30): новий ефект **Lanes** — смуги фото
+  назустріч, нахил; `docs/decisions.md` «Ефект Lanes». Браузерні тести для
+  нього не проганялись (на роботі плагін на сайті був вимкнений): додати
+  випадок у `tests/browser/cases.php` і зняти знімки. Попередній — v3.7.3
+  (2026-11-26): Image border у колажі — власний `border` місця.
 - Тести `admin.spec.js` «Slide info: caption» і «Art: Image size» падають і на
   чистій 3.7.1: Chrome пише в консоль «Permissions policy violation: unload is
   not allowed» (сторінка редактора WordPress), а тести ловлять усі помилки
@@ -225,7 +226,8 @@
   `slider.js/.css` — слайдери (правило лише для слайдерів — у `slider.css`);
   `thumbs.css` — Thumbnails; `collage-layouts.js` + `collage.js/.css` —
   колаж (нова функція розкладки — у `collage-layouts.js` і
-  `wpSwiperCollageLayouts`); `art.js` + `art-cells.js` (Grid shapes) +
+  `wpSwiperCollageLayouts`); `lanes.js/.css` — ефект Lanes (без Swiper,
+  `window.wpSwiperLanes`); `art.js` + `art-cells.js` (Grid shapes) +
   `art-text.js` (Text mask), лише для свого стилю (`WP_Swiper_Art::SCRIPTS`),
   помічники частинам — `window.wpSwiperArtKit`; `content.js` — спільне колажу
   й Art (Content, `wpSwiperPlaces`). Спільне `slider.js` / `collage.js` —
