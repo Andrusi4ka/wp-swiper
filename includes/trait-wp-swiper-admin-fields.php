@@ -111,9 +111,7 @@ trait WP_Swiper_Admin_Fields {
 				echo $field_group ? '<div class="wp-swiper-field-group" data-group="' . esc_attr( $field_group ) . '">' : '';
 				$group = $field_group;
 			}
-			if ( ! empty( $field['responsive'] ) && isset( $field['devices'] ) && 'inline' === $field['devices'] ) {
-				self::render_inline_devices_field( $key, $field, $values );
-			} elseif ( ! empty( $field['box'] ) ) {
+			if ( ! empty( $field['box'] ) ) {
 				self::render_box_field( $key, $field, $values, $fields );
 			} elseif ( ! empty( $field['responsive'] ) ) {
 				self::render_responsive_field( $key, $field, $values, $fields );
@@ -384,66 +382,21 @@ trait WP_Swiper_Admin_Fields {
 	}
 
 	/**
-	 * A number per device side by side ('devices' => 'inline'): Desktop, then
-	 * a button that shows Tablet and Mobile beside it (shown from the start
-	 * where either has a value of its own). Empty tablet and mobile values
-	 * inherit (admin.js shows the inherited one as their placeholder).
-	 *
-	 * @param string $key    Field name.
-	 * @param array  $field  Field definition.
-	 * @param array  $values Saved settings.
+	 * The desktop / tablet / mobile buttons by a per-device field's label
+	 * (admin-pages.js: the field, and every other one, shows that device).
 	 */
-	private static function render_inline_devices_field( $key, $field, $values ) {
-		$devices = array_map(
-			function ( $meta ) {
-				return array( $meta[1], $meta[2] );
-			},
-			self::devices()
-		);
-		$keys    = WP_Swiper_Settings::device_keys( $key, $field );
-		$open    = '' !== (string) $values[ $keys['tablet'] ] || '' !== (string) $values[ $keys['mobile'] ];
-		$names   = array(
-			'desktop' => __( 'Desktop', 'wp-swiper' ),
-			'tablet'  => __( 'Tablet', 'wp-swiper' ),
-			'mobile'  => __( 'Mobile', 'wp-swiper' ),
-		);
+	private static function device_buttons() {
 		?>
-		<div class="wp-swiper-field wp-swiper-field--responsive wp-swiper-field--inline-devices" data-field="<?php echo esc_attr( $key ); ?>"<?php self::effects_attr( $field ); ?>>
-			<div class="wp-swiper-field__head">
-				<span class="wp-swiper-field__label"><?php echo esc_html( $field['label'] ); ?></span>
-				<?php self::field_tips( $field ); ?>
-			</div>
-			<div class="wp-swiper-inline-devices<?php echo $open ? ' is-open' : ''; ?>">
-				<?php foreach ( $keys as $device => $storage_key ) : ?>
-					<div class="wp-swiper-inline-devices__item" data-device="<?php echo esc_attr( $device ); ?>">
-						<label for="wp-swiper-<?php echo esc_attr( $storage_key ); ?>" title="<?php echo esc_attr( $devices[ $device ][0] ); ?>">
-							<span class="dashicons <?php echo esc_attr( $devices[ $device ][1] ); ?>" aria-hidden="true"></span>
-							<?php echo esc_html( $names[ $device ] ); ?>
-						</label>
-						<span class="wp-swiper-inline-devices__box">
-							<input type="number"
-								id="wp-swiper-<?php echo esc_attr( $storage_key ); ?>"
-								class="wp-swiper-devices__input"
-								data-device="<?php echo esc_attr( $device ); ?>"
-								name="wp_swiper_settings[<?php echo esc_attr( $storage_key ); ?>]"
-								value="<?php echo esc_attr( $values[ $storage_key ] ); ?>"
-								min="<?php echo esc_attr( $field['min'] ); ?>"
-								max="<?php echo esc_attr( $field['max'] ); ?>"
-								step="<?php echo esc_attr( $field['step'] ); ?>"
-								aria-label="<?php echo esc_attr( $field['label'] . ' — ' . $devices[ $device ][0] ); ?>">
-							<?php if ( ! empty( $field['suffix'] ) ) : ?>
-								<span class="wp-swiper-inline-devices__unit" aria-hidden="true"><?php echo esc_html( $field['suffix'] ); ?></span>
-							<?php endif; ?>
-						</span>
-					</div>
-					<?php if ( 'desktop' === $device ) : ?>
-						<button type="button" class="wp-swiper-inline-devices__toggle" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-label="<?php esc_attr_e( 'Tablet and mobile sizes', 'wp-swiper' ); ?>" title="<?php esc_attr_e( 'Tablet and mobile sizes', 'wp-swiper' ); ?>">
-							<span class="dashicons dashicons-arrow-right-alt2" aria-hidden="true"></span>
-						</button>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</div>
-		</div>
+		<span class="wp-swiper-devices" role="group" aria-label="<?php esc_attr_e( 'Device', 'wp-swiper' ); ?>">
+			<?php foreach ( self::devices() as $device => $meta ) : ?>
+				<button type="button" class="wp-swiper-devices__btn<?php echo 'desktop' === $device ? ' is-active' : ''; ?>"
+					data-device="<?php echo esc_attr( $device ); ?>"
+					aria-pressed="<?php echo 'desktop' === $device ? 'true' : 'false'; ?>"
+					title="<?php echo esc_attr( $meta[1] ); ?>">
+					<span class="dashicons <?php echo esc_attr( $meta[2] ); ?>" aria-hidden="true"></span>
+				</button>
+			<?php endforeach; ?>
+		</span>
 		<?php
 	}
 
@@ -471,16 +424,7 @@ trait WP_Swiper_Admin_Fields {
 			<div class="wp-swiper-field__head">
 				<label for="wp-swiper-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 				<?php self::field_tips( $field ); ?>
-				<span class="wp-swiper-devices" role="group" aria-label="<?php esc_attr_e( 'Device', 'wp-swiper' ); ?>">
-					<?php foreach ( $devices as $device => $meta ) : ?>
-						<button type="button" class="wp-swiper-devices__btn<?php echo 'desktop' === $device ? ' is-active' : ''; ?>"
-							data-device="<?php echo esc_attr( $device ); ?>"
-							aria-pressed="<?php echo 'desktop' === $device ? 'true' : 'false'; ?>"
-							title="<?php echo esc_attr( $meta[0] ); ?>">
-							<span class="dashicons <?php echo esc_attr( $meta[1] ); ?>"></span>
-						</button>
-					<?php endforeach; ?>
-				</span>
+				<?php self::device_buttons(); ?>
 			</div>
 
 			<div class="wp-swiper-field__row<?php echo empty( $field['range'] ) ? '' : ' wp-swiper-field__row--range'; ?>">
@@ -597,8 +541,8 @@ trait WP_Swiper_Admin_Fields {
 
 			<?php
 			// Unit select on the same row: one per device (shown with its value,
-			// tablet and mobile may inherit), or one shared by all devices.
-			if ( ! empty( $field['unit'] ) && ! empty( $fields[ $field['unit'] ]['responsive'] ) ) :
+			// tablet and mobile may inherit; every unit is per device: a test checks).
+			if ( ! empty( $field['unit'] ) ) :
 				$unit = $fields[ $field['unit'] ];
 				foreach ( WP_Swiper_Settings::device_keys( $field['unit'], $unit ) as $device => $unit_key ) :
 					?>
@@ -617,15 +561,8 @@ trait WP_Swiper_Admin_Fields {
 					</select>
 					<?php
 				endforeach;
-			elseif ( ! empty( $field['unit'] ) ) :
-				$unit = $fields[ $field['unit'] ];
-				?>
-				<select id="wp-swiper-<?php echo esc_attr( $field['unit'] ); ?>" name="wp_swiper_settings[<?php echo esc_attr( $field['unit'] ); ?>]" aria-label="<?php echo esc_attr( $unit['label'] ); ?>">
-					<?php foreach ( $unit['choices'] as $choice => $choice_label ) : ?>
-						<option value="<?php echo esc_attr( $choice ); ?>" <?php selected( $values[ $field['unit'] ], $choice ); ?>><?php echo esc_html( $choice_label ); ?></option>
-					<?php endforeach; ?>
-				</select>
-			<?php endif; ?>
+			endif;
+			?>
 			</div>
 
 
@@ -662,28 +599,8 @@ trait WP_Swiper_Admin_Fields {
 			<div class="wp-swiper-field__head">
 				<label for="wp-swiper-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $field['label'] ); ?></label>
 				<?php self::field_tips( $field ); ?>
-				<span class="wp-swiper-devices" role="group" aria-label="<?php esc_attr_e( 'Device', 'wp-swiper' ); ?>">
-					<?php foreach ( $devices as $device => $meta ) : ?>
-						<button type="button" class="wp-swiper-devices__btn<?php echo 'desktop' === $device ? ' is-active' : ''; ?>"
-							data-device="<?php echo esc_attr( $device ); ?>"
-							aria-pressed="<?php echo 'desktop' === $device ? 'true' : 'false'; ?>"
-							title="<?php echo esc_attr( $meta[1] ); ?>">
-							<span class="dashicons <?php echo esc_attr( $meta[2] ); ?>"></span>
-						</button>
-					<?php endforeach; ?>
-				</span>
+				<?php self::device_buttons(); ?>
 			</div>
-			<?php if ( ! empty( $field['range'] ) ) : ?>
-				<?php // While linked: one slider for all of them (admin.js syncRange(): the first one shown). ?>
-				<div class="wp-swiper-field__row wp-swiper-field__row--range wp-swiper-box__range">
-					<input type="range" class="wp-swiper-range"
-						value="<?php echo esc_attr( $values[ $key ] ); ?>"
-						min="<?php echo esc_attr( $field['range'][0] ); ?>"
-						max="<?php echo esc_attr( $field['range'][1] ); ?>"
-						step="<?php echo esc_attr( $field['step'] ); ?>"
-						aria-label="<?php echo esc_attr( $field['label'] ); ?>">
-				</div>
-			<?php endif; ?>
 			<div class="wp-swiper-box">
 				<span class="wp-swiper-box__frame" aria-hidden="true"></span>
 				<?php foreach ( $field['box'] as $i => $part_key ) : ?>

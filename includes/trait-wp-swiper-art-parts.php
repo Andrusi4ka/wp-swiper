@@ -250,22 +250,9 @@ trait WP_Swiper_Art_Parts {
 	 * @return string[]
 	 */
 	private static function caption_style( $settings ) {
-		$style = array();
-		// The Caption page's size for every photo; one with its own sets it on
+		// The Caption page's for every photo; one with its own size sets it on
 		// its caption (photo()).
-		$style = array_merge( $style, WP_Swiper_Settings::font_size_vars( WP_Swiper_Settings::caption_sizes( $settings ), 'wp-swiper-caption-size' ) );
-		$style[] = '--wp-swiper-caption-color:' . $settings['caption_color'];
-		if ( $settings['caption_bg'] ) {
-			list( $from, $to ) = WP_Swiper_Settings::caption_bg_colors( $settings );
-			$style[]           = '--wp-swiper-caption-bg-from:' . $from;
-			$style[]           = '--wp-swiper-caption-bg-to:' . $to;
-			// Custom gradient: its own colors (CSS of the caption's background).
-			if ( '' !== WP_Swiper_Settings::caption_gradient( $settings ) ) {
-				$style[] = '--wp-swiper-caption-gradient:' . WP_Swiper_Settings::caption_gradient( $settings );
-			}
-		}
-		$style = array_merge( $style, WP_Swiper_Settings::font_weight_vars( WP_Swiper_Settings::legacy_font_weights( $settings, 'caption' ), 'wp-swiper-caption-weight' ) );
-		return $style;
+		return WP_Swiper_Settings::caption_vars( $settings );
 	}
 
 	/**

@@ -278,22 +278,8 @@
 				shareDevice( device );
 				showFieldDevice( $( this ).closest( '.wp-swiper-field--responsive' ), device, true );
 			} )
-			// A size per device side by side: its tablet or mobile value edited, the preview that device.
-			.on( 'focusin', '.wp-swiper-inline-devices .wp-swiper-devices__input', function () {
-				shareDevice( $( this ).data( 'device' ) );
-			} )
 			.on( 'input change', '.wp-swiper-devices__input', function () {
 				syncResponsive( $( this ).closest( '.wp-swiper-field--responsive' ) );
-			} )
-			// A size per device side by side: the button shows (or hides) tablet and mobile.
-			.on( 'click', '.wp-swiper-inline-devices__toggle', function () {
-				var $box = $( this ).closest( '.wp-swiper-inline-devices' );
-				var open = ! $box.hasClass( 'is-open' );
-				$box.toggleClass( 'is-open', open );
-				$( this ).attr( 'aria-expanded', open ? 'true' : 'false' );
-				if ( open ) {
-					$box.find( '.wp-swiper-devices__input[data-device="tablet"]' ).trigger( 'focus' );
-				}
 			} );
 
 		/*

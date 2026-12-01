@@ -1006,11 +1006,11 @@
 				}
 				// Height "Auto" on a device (its unit, else the larger screen's): its
 				// number does not apply there (greyed, kept), as a slider's.
-				var heightUnit = 'px';
+				var artHeightUnit = 'px';
 				[ 'desktop', 'tablet', 'mobile' ].forEach( function ( device ) {
 					var suffix = device === 'desktop' ? '' : '_' + device;
-					heightUnit = $( '#wp-swiper-art_height_unit' + suffix ).val() || heightUnit;
-					$( '#wp-swiper-art_height' + suffix ).prop( 'readOnly', heightUnit === 'auto' ).toggleClass( 'is-unused', heightUnit === 'auto' );
+					artHeightUnit = $( '#wp-swiper-art_height_unit' + suffix ).val() || artHeightUnit;
+					$( '#wp-swiper-art_height' + suffix ).prop( 'readOnly', artHeightUnit === 'auto' ).toggleClass( 'is-unused', artHeightUnit === 'auto' );
 				} );
 				// Text mask, Letter size Auto on a device: its % does not apply there (greyed, kept).
 				var sizeUnit = 'auto';
@@ -1083,9 +1083,7 @@
 
 		// A slider's number: the one shown (a field per device has one each).
 		function rangeNumber( range ) {
-			// A box of four (admin-box.js): its first one shown (the others follow it while linked).
-			var $box = $( range ).closest( '.wp-swiper-field--box' ).find( '.wp-swiper-box' );
-			return ( $box.length ? $box.find( 'input[type="number"]' ) : $( range ).siblings( 'input[type="number"]' ) ).filter( function () {
+			return $( range ).siblings( 'input[type="number"]' ).filter( function () {
 				return ! this.hidden;
 			} ).first();
 		}

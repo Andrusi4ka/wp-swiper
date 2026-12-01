@@ -740,6 +740,67 @@
   читання. Оновлення сайтів ідуть з релізів GitHub: 2FA на обліковому
   записі обов'язкова.
 
+## Аудит 2026-12-01 (на прохання користувача: вразливості, мертвий код, дублі, помилки, покриття)
+
+Точка відкату — `_backups/wp-swiper_2026-12-01_3.8.0-before-audit.zip`.
+
+- **Безпека — гаразд.** PHPCS з правилами WordPress (EscapeOutput,
+  NonceVerification, ValidatedSanitizedInput, PreparedSQL, I18n) — нуль
+  зауважень; 27 `phpcs:ignore` переглянуто вручну (розмітка ядра, свої SVG,
+  зібране з екранованих частин). Усі записи й AJAX — nonce + право
+  (`edit_post`, `WP_Swiper_Roles::*`), клон — nonce + `can_clone()`, прев'ю
+  — nonce, право й тип запису. SVG shape — без сутностей, `LIBXML_NONET`,
+  зберігаються лише числа контурів. YouTube / Vimeo — лише свої домени
+  (регулярки з `/` після хоста). JS: повідомлення з прев'ю — лише від свого
+  iframe (`e.source`), лайтбокс екранує адреси й підписи (вони вже з
+  `wp_kses`). Шорткоди в Content виконуються з правами редактора слайдера —
+  як у звичайному записі, не вразливість.
+- **Виправлено:** `uninstall.php` не прибирав кеш YouTube / Vimeo
+  (transients `wp_swiper_oembed_*`) — тепер прибирає.
+- **Мертвий код прибрано** (знайшло покриття тестами, не пошук назв — їх
+  кликали, але гілка ніколи не виконувалась): поле «розміри в ряд»
+  (`'devices' => 'inline'`, `render_inline_devices_field()`, його обробники в
+  `admin-pages.js` / `admin-preview.js`, `.wp-swiper-inline-devices*` в
+  `admin-controls.css`) — жодне поле його не має з 85f42a8 (розміри підпису й
+  опису перейшли в слайд); повзунок блоку кутів / сторін (`range` у
+  `render_box_field()`, `.wp-swiper-box__range`, обробник в `admin-box.js`,
+  гілка в `rangeNumber()`) — прибрано ще на прохання користувача, лишився
+  код; спільний для всіх пристроїв вибір одиниці (усі одиниці — для кожного
+  пристрою); аліас `prepareForm` в `admin-preview.js`. Тест
+  `test_no_field_has_a_layout_the_editor_no_longer_draws` і
+  `test_every_unit_is_set_per_device_as_its_number` не дадуть повернути поле,
+  яке редактор уже не малює.
+- **Дублі об'єднано:** вигляд підпису як CSS-змінні —
+  `WP_Swiper_Settings::caption_vars()` (було двічі: слайдер і Art);
+  `description_tags()` = `caption_tags()` + посилання й списки; кнопки
+  пристроїв — `WP_Swiper_Admin::device_buttons()` (було тричі, в розмірі
+  шрифту слайда тепер підказка з шириною екрана, як скрізь); дев'ять точок
+  (Image position, Zoom towards) — `$points` у `layout-look.php`.
+- **Інше:** `WP_Swiper_Preview::frame( $post )` повертає сторінку прев'ю
+  (раніше лише `render_frame()` з `exit` — не тестувалось); друга
+  `var heightUnit` в одній функції `admin.js` → `artHeightUnit`.
+- **Перевірено й лишено:** змішані таби / пробіли в `frontend.js` —
+  вирівнювання рядків, навмисне; ESLint «змінна не змінюється в циклі»
+  (`art.js` swap, `slider.js playerOf`) — хибне: цикл завершується.
+- **Тести:** нові `tests/test-audit.php` (клон з admin-post і його повідомлення,
+  колонки, What's new — повідомлення, вікно, дані скрипта, «Got it» з nonce,
+  WPBakery AJAX, oEmbed з підміненою відповіддю та кеш, uninstall кешу, сторінка
+  прев'ю, лайтбокс відео, мініатюри відео, Carousel + Contain, кольори
+  WoodMart, правила схеми) і `tests/test-svg-shape-kinds.php` (еліпс,
+  багатокутник, ламана, заокруглений прямокутник — `rx` за SVG береться з
+  `ry` і обрізається кожен до половини своєї сторони, — без viewBox, skew /
+  matrix / поворот довкола точки, fill-rule зі style / класу, дуга без
+  радіуса). PHPUnit: 481 → 512 тестів; покриття рядків `includes/` (pcov)
+  93,4 % → 97 %, решта — переважно `exit` за `ABSPATH` і `init()` з хуками.
+  Браузер: `lanes.spec.js` (випадки `lanes`, `lanes-columns` у `cases.php`,
+  без знімків — рухаються): без Swiper, сусіди назустріч, сцена накриває
+  блок, копії `aria-hidden`, пауза наведенням і лайтбоксом (лічильник — кожне
+  фото раз), колонки, reduced motion — стоять.
+- **Знайдено в тестах:** `reducedMotion: 'reduce'` у верхньому `use`
+  `playwright.config.js` Playwright 1.48 не застосовує
+  (`prefers-reduced-motion` у тестах — false); діє
+  `contextOptions: { reducedMotion }` — так у `lanes.spec.js`.
+
 ## Виправлені пастки
 
 - Перетягування вмісту в прев'ю (Art Content in a window, Collage Content
@@ -1060,7 +1121,7 @@
 
 **PHPUnit** — див. `tests/README.md`. Треба PHP 7.4+, Composer, WP-CLI і
 окрема база MySQL `wp_swiper_tests`, лише для тестів (тести стирають її
-таблиці). 470 тестів (2026-11-12), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
+таблиці). 512 тестів (2026-12-01), CI (`tests.yml`) ганяє їх на PHP 7.4 / 8.3 при push у
 `main` та на PR.
 
 Вдома (OSPanel): PHP у PATH немає, MySQL на `localhost` не слухає.

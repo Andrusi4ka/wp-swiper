@@ -38,6 +38,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 		// What each role may do (WP Swiper → Settings); the roles themselves were never changed.
 		delete_option( 'wp_swiper_roles' );
+
+		// YouTube / Vimeo videos' size, thumbnail and title (WP_Swiper_Settings::embed_meta()),
+		// kept as transients: in the options table, or in an object cache, where they expire.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wp_swiper_oembed_' ) . '%', $wpdb->esc_like( '_transient_timeout_wp_swiper_oembed_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off cleanup.
 	};
 
 	if ( is_multisite() ) {

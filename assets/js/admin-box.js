@@ -108,12 +108,6 @@
 				}
 				shared.syncResponsive( $field );
 			} )
-			// The slider (linked only): it set the first one shown; the other three too.
-			.on( 'input', '.wp-swiper-field--box .wp-swiper-range', function () {
-				var $field = $( this ).closest( '.wp-swiper-field--box' );
-				spread( $field, shownDevice( $field ) );
-				shared.syncResponsive( $field );
-			} )
 			// Set together or each on its own; together again: the first one's
 			// on every side of every device.
 			.on( 'click', '.wp-swiper-field--box .wp-swiper-box__link', function () {

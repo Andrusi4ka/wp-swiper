@@ -513,22 +513,9 @@ class WP_Swiper_Render {
 				$style[] = '--wp-swiper-justify:' . $edge[ $settings['image_align_vertical'] ];
 			}
 		}
-		// Caption typography: the Caption page's size for every slide; one with
-		// its own sets it on its caption (render_slide()).
-		$style = array_merge( $style, WP_Swiper_Settings::font_size_vars( WP_Swiper_Settings::caption_sizes( $settings ), 'wp-swiper-caption-size' ) );
-		$style[] = '--wp-swiper-caption-color:' . $settings['caption_color'];
-		if ( $settings['caption_bg'] ) {
-			// The background color with its opacity, and fully transparent for the
-			// gradient's far end (same hue, so the fade does not go grey).
-			list( $from, $to ) = WP_Swiper_Settings::caption_bg_colors( $settings );
-			$style[]           = '--wp-swiper-caption-bg-from:' . $from;
-			$style[]           = '--wp-swiper-caption-bg-to:' . $to;
-			// Custom gradient: its own colors (CSS of the caption's background).
-			if ( '' !== WP_Swiper_Settings::caption_gradient( $settings ) ) {
-				$style[] = '--wp-swiper-caption-gradient:' . WP_Swiper_Settings::caption_gradient( $settings );
-			}
-		}
-		$style = array_merge( $style, WP_Swiper_Settings::font_weight_vars( WP_Swiper_Settings::legacy_font_weights( $settings, 'caption' ), 'wp-swiper-caption-weight' ) );
+		// Caption typography: the Caption page's for every slide; one with its
+		// own size sets it on its caption (render_slide()).
+		$style = array_merge( $style, WP_Swiper_Settings::caption_vars( $settings ) );
 		// Desktop 0 needs no variable (the CSS falls back to 0); tablet/mobile
 		// are set whenever given (0 included), empty inherits.
 		// Each corner its own (WP_Swiper_Settings::box_values(); linked: one

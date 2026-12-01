@@ -218,7 +218,11 @@ class Test_WP_Swiper_Admin_Preview extends WP_Swiper_TestCase {
 		$source = file_get_contents( WP_SWIPER_DIR . 'includes/class-wp-swiper-preview.php' );
 		$this->assertStringContainsString( '.wp-swiper-preview-empty { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }', $source );
 		$this->assertStringContainsString( '.wp-swiper-preview-empty img { display: block; width: min(160px, 32vw); height: auto; }', $source );
-		$this->assertSame( 1, preg_match( '#if \( \$slides \) \{\s*\$slider = self::background_block\( WP_Swiper_Render::render_slider\( \$post_id, \$slides, \$settings \), \$settings \);\s*\} else \{\s*\$slider = self::empty_screen\(\);#', $source ) );
+		$this->as_role( 'administrator' );
+		$_POST = array();
+		$page  = WP_Swiper_Preview::frame( get_post( $this->slider() ) );
+		$this->assertStringContainsString( $html, $page );
+		$this->assertStringNotContainsString( 'data-wp-swiper=', $page );
 		// The SVG: shapes only (nothing that runs or loads).
 		$svg = file_get_contents( WP_SWIPER_DIR . 'assets/images/no-image.svg' );
 		$this->assertDoesNotMatchRegularExpression( '#<script|<foreignObject|\son\w+=|href=#i', $svg );

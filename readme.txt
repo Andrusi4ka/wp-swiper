@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.8.0
+Stable tag: 3.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,11 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.8.1 =
+* Deleting the plugin now also removes the YouTube / Vimeo details it kept (size, thumbnail, title).
+* The editor: leftovers of removed settings taken out (the side-by-side sizes and the slider of the corners box); the device buttons are the same everywhere, with the screen widths on hover.
+* More automatic tests (cloning, What's new, the WPBakery list, the preview, video in the lightbox, SVG shapes, Lanes in the browser).
 
 = 3.8.0 =
 * A new effect, Lanes: rows or columns of photos, each moving on its own without stopping, in a loop, every other one the other way. The whole of them can be tilted (−30° to 30°) and still fills the block, with no empty corners. Number of lanes, gap and tilt per device; speed, the first lane's direction, Pause on hover; one proportion for every photo (1:1, 4:3, 16:9…) or each its own. With rounded corners, Image border, Gradient, Zoom on hover, Image shadow and the lightbox, and as the background of a row or column (with Overlay). Photos only: video slides are left out.

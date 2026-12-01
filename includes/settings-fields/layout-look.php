@@ -11,6 +11,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// The nine points of an image (Image position, Zoom towards).
+$points = array(
+	'center'       => __( 'Center', 'wp-swiper' ),
+	'top-left'     => __( 'Top left', 'wp-swiper' ),
+	'top'          => __( 'Top', 'wp-swiper' ),
+	'top-right'    => __( 'Top right', 'wp-swiper' ),
+	'left'         => __( 'Left', 'wp-swiper' ),
+	'right'        => __( 'Right', 'wp-swiper' ),
+	'bottom-left'  => __( 'Bottom left', 'wp-swiper' ),
+	'bottom'       => __( 'Bottom', 'wp-swiper' ),
+	'bottom-right' => __( 'Bottom right', 'wp-swiper' ),
+);
+
 return array(
 
 	// Thumbnails effect: how one slide gives way to the next. First in its
@@ -455,17 +468,7 @@ return array(
 		'type'       => 'select',
 		'responsive' => true,
 		'default'    => 'center',
-		'choices'    => array(
-			'center'       => __( 'Center', 'wp-swiper' ),
-			'top-left'     => __( 'Top left', 'wp-swiper' ),
-			'top'          => __( 'Top', 'wp-swiper' ),
-			'top-right'    => __( 'Top right', 'wp-swiper' ),
-			'left'         => __( 'Left', 'wp-swiper' ),
-			'right'        => __( 'Right', 'wp-swiper' ),
-			'bottom-left'  => __( 'Bottom left', 'wp-swiper' ),
-			'bottom'       => __( 'Bottom', 'wp-swiper' ),
-			'bottom-right' => __( 'Bottom right', 'wp-swiper' ),
-		),
+		'choices'    => $points,
 		'help'       => __( 'The part of the image kept in view where it is cropped to fill its slide. Not for YouTube / Vimeo videos.', 'wp-swiper' ),
 	),
 	// Where a whole ("Contain") image sits in its slide: across a horizontal
@@ -532,17 +535,7 @@ return array(
 		'label'   => __( 'Zoom towards', 'wp-swiper' ),
 		'type'    => 'select',
 		'default' => 'center',
-		'choices' => array(
-			'center'       => __( 'Center', 'wp-swiper' ),
-			'top-left'     => __( 'Top left', 'wp-swiper' ),
-			'top'          => __( 'Top', 'wp-swiper' ),
-			'top-right'    => __( 'Top right', 'wp-swiper' ),
-			'left'         => __( 'Left', 'wp-swiper' ),
-			'right'        => __( 'Right', 'wp-swiper' ),
-			'bottom-left'  => __( 'Bottom left', 'wp-swiper' ),
-			'bottom'       => __( 'Bottom', 'wp-swiper' ),
-			'bottom-right' => __( 'Bottom right', 'wp-swiper' ),
-		),
+		'choices' => $points,
 		'help'    => __( 'The point of the image that stays in place: the rest grows away from it (zoom in) or towards it (zoom out).', 'wp-swiper' ),
 	),
 	// Empty: as long as a slide is shown with Autoplay (see zoom_duration()).

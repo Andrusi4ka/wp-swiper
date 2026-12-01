@@ -140,29 +140,16 @@ trait WP_Swiper_Settings_Text {
 	 * @return array wp_kses() allowed tags.
 	 */
 	public static function description_tags() {
-		return array(
-			'p'      => array( 'style' => true ),
-			'h1'     => array( 'style' => true ),
-			'h2'     => array( 'style' => true ),
-			'h3'     => array( 'style' => true ),
-			'h4'     => array( 'style' => true ),
-			'h5'     => array( 'style' => true ),
-			'h6'     => array( 'style' => true ),
-			'br'     => array(),
-			'strong' => array(),
-			'b'      => array(),
-			'em'     => array(),
-			'i'      => array(),
-			'u'      => array(),
-			'span'   => array( 'style' => true ),
-			'a'      => array(
+		// A caption's tags (caption_tags()), with links and lists.
+		return self::caption_tags() + array(
+			'a'  => array(
 				'href'   => true,
 				'target' => true,
 				'rel'    => true,
 			),
-			'ul'     => array(),
-			'ol'     => array(),
-			'li'     => array( 'style' => true ),
+			'ul' => array(),
+			'ol' => array(),
+			'li' => array( 'style' => true ),
 		);
 	}
 
@@ -227,6 +214,32 @@ trait WP_Swiper_Settings_Text {
 	// An opacity as CSS writes it: "0.4", a dot whatever the locale.
 	private static function alpha_text( $alpha ) {
 		return rtrim( rtrim( number_format( (float) $alpha, 2, '.', '' ), '0' ), '.' ) ?: '0';
+	}
+
+	/**
+	 * The Caption page's look as CSS variables, for a slider's block and an
+	 * Art block alike: size per device, color, background (its two ends and
+	 * a custom gradient) and weight.
+	 *
+	 * @param array $settings The slider's settings.
+	 * @return string[] "--name:value" declarations.
+	 */
+	public static function caption_vars( $settings ) {
+		$style   = self::font_size_vars( self::caption_sizes( $settings ), 'wp-swiper-caption-size' );
+		$style[] = '--wp-swiper-caption-color:' . $settings['caption_color'];
+		if ( $settings['caption_bg'] ) {
+			// The background color with its opacity, and fully transparent for the
+			// gradient's far end (same hue, so the fade does not go grey).
+			list( $from, $to ) = self::caption_bg_colors( $settings );
+			$style[]           = '--wp-swiper-caption-bg-from:' . $from;
+			$style[]           = '--wp-swiper-caption-bg-to:' . $to;
+			// Custom gradient: its own colors (CSS of the caption's background).
+			$gradient = self::caption_gradient( $settings );
+			if ( '' !== $gradient ) {
+				$style[] = '--wp-swiper-caption-gradient:' . $gradient;
+			}
+		}
+		return array_merge( $style, self::font_weight_vars( self::legacy_font_weights( $settings, 'caption' ), 'wp-swiper-caption-weight' ) );
 	}
 
 	/**

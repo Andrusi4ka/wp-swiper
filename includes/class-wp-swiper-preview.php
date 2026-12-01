@@ -372,8 +372,23 @@ class WP_Swiper_Preview {
 			wp_die( esc_html__( 'The preview is not available any more: reload the page.', 'wp-swiper' ), '', array( 'response' => 403 ) );
 		}
 
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		echo self::frame( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the page, escaped where it is built.
+		exit;
+	}
+
+	/**
+	 * The frame's page (render_frame(), which checked the nonce and the right
+	 * to edit): the slides and settings posted, as saving would store them.
+	 *
+	 * @param WP_Post $post The slider.
+	 * @return string HTML.
+	 */
+	public static function frame( $post ) {
 		// As saving would store them, over the defaults (see WP_Swiper_Settings::get()).
-		$input    = isset( $_POST['wp_swiper_settings'] ) ? (array) wp_unslash( $_POST['wp_swiper_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized against the schema.
+		$input    = isset( $_POST['wp_swiper_settings'] ) ? (array) wp_unslash( $_POST['wp_swiper_settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- sanitized against the schema; nonce checked by render_frame().
 		$settings = wp_parse_args( WP_Swiper_Settings::sanitize( $input ), WP_Swiper_Settings::defaults() );
 
 		WP_Swiper_Render::register_assets();
@@ -381,14 +396,12 @@ class WP_Swiper_Preview {
 		self::register_assets();
 		$slides = WP_Swiper_Admin::posted_slides();
 		if ( $slides ) {
-			$slider = self::background_block( WP_Swiper_Render::render_slider( $post_id, $slides, $settings ), $settings );
+			$slider = self::background_block( WP_Swiper_Render::render_slider( $post->ID, $slides, $settings ), $settings );
 		} else {
 			$slider = self::empty_screen();
 		}
 
-		nocache_headers();
-		header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
-		header( 'X-Robots-Tag: noindex, nofollow' );
+		ob_start();
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -451,6 +464,6 @@ class WP_Swiper_Preview {
 </body>
 </html>
 		<?php
-		exit;
+		return (string) ob_get_clean();
 	}
 }

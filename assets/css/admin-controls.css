@@ -305,99 +305,6 @@
 	opacity: 1;
 }
 
-/* A size per device side by side (Caption and Description Size): Desktop,
-   the button, then Tablet and Mobile once it is pressed; each a number with
-   its unit after it. */
-.wp-swiper-inline-devices {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	gap: 8px;
-}
-
-.wp-swiper-inline-devices__item {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-
-.wp-swiper-inline-devices:not(.is-open) .wp-swiper-inline-devices__item:not([data-device="desktop"]) {
-	display: none;
-}
-
-.wp-swiper-inline-devices__item label {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	color: #50575e;
-}
-
-.wp-swiper-inline-devices__item .dashicons {
-	width: 16px;
-	height: 16px;
-	font-size: 16px;
-	color: #8c8f94;
-}
-
-.wp-swiper-inline-devices__box {
-	display: inline-flex;
-	align-items: stretch;
-	border: 1px solid #8c8f94;
-	border-radius: 4px;
-	background: #fff;
-	overflow: hidden;
-}
-
-.wp-swiper-inline-devices__box:focus-within {
-	border-color: var(--wp-swiper-accent, #2271b1);
-	box-shadow: 0 0 0 1px var(--wp-swiper-accent, #2271b1);
-}
-
-#wp-swiper-settings .wp-swiper-inline-devices__box input[type="number"] {
-	width: 48px;
-	min-height: 40px;
-	padding: 0 8px;
-	margin: 0;
-	border: 0;
-	border-radius: 0;
-	box-shadow: none;
-	-moz-appearance: textfield;
-}
-
-.wp-swiper-inline-devices__box input[type="number"]::-webkit-inner-spin-button,
-.wp-swiper-inline-devices__box input[type="number"]::-webkit-outer-spin-button {
-	-webkit-appearance: none;
-	margin: 0;
-}
-
-.wp-swiper-inline-devices__unit {
-	display: inline-flex;
-	align-items: center;
-	padding: 0 8px;
-	border-left: 1px solid #dcdcde;
-	background: #f6f7f7;
-	color: #1d2327;
-	font-weight: 600;
-}
-
-#wp-swiper-settings .wp-swiper-inline-devices__toggle {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 20px;
-	height: 40px;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: #50575e;
-	cursor: pointer;
-}
-
-#wp-swiper-settings .wp-swiper-inline-devices__toggle:hover,
-#wp-swiper-settings .wp-swiper-inline-devices__toggle[aria-expanded="true"] {
-	color: var(--wp-swiper-accent, #2271b1);
-}
-
 /* A font name's field (font-picker.js): its list under it, as wide, the
    fonts in their groups, each name in its own font; an arrow as a select's. */
 .wp-swiper-font {
@@ -667,14 +574,6 @@
 	border-color: var(--wp-swiper-accent, #2271b1);
 	background: #f0f6fc;
 	color: var(--wp-swiper-accent, #2271b1);
-}
-
-.wp-swiper-field--box:not(.is-linked) .wp-swiper-box__range {
-	display: none;
-}
-
-.wp-swiper-box__range {
-	margin-bottom: 6px;
 }
 
 /* Image border: its Line as wide as the row lets it, its color at the right. */

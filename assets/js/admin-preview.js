@@ -17,7 +17,6 @@
 		var i18n = shared.i18n;
 		var TEMPLATES = shared.TEMPLATES;
 		var $list = shared.$list;
-		var prepareForm = shared.prepareForm;
 		var syncPicker = shared.syncPicker;
 		var $modal = shared.$modal;
 		var closeColorPickers = shared.closeColorPickers;
@@ -343,11 +342,6 @@
 					var device = $( el ).closest( '[data-device]' ).data( 'device' );
 					if ( device ) {
 						showFieldDevice( $field, device );
-						// Sizes side by side: tablet and mobile shown.
-						if ( device !== 'desktop' ) {
-							$( el ).closest( '.wp-swiper-inline-devices' ).addClass( 'is-open' )
-								.find( '.wp-swiper-inline-devices__toggle' ).attr( 'aria-expanded', 'true' );
-						}
 					}
 					$fields = $fields.add( $field );
 				} );

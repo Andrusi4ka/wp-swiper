@@ -25,11 +25,6 @@ trait WP_Swiper_Admin_Controls {
 	private static function font_control( $prop ) {
 		$weight  = ( false !== strpos( $prop, '_weight' ) );
 		$label   = $weight ? __( 'Font weight', 'wp-swiper' ) : __( 'Font size', 'wp-swiper' );
-		$devices = array(
-			'desktop' => array( __( 'Desktop', 'wp-swiper' ), 'dashicons-desktop' ),
-			'tablet'  => array( __( 'Tablet', 'wp-swiper' ), 'dashicons-tablet' ),
-			'mobile'  => array( __( 'Mobile', 'wp-swiper' ), 'dashicons-smartphone' ),
-		);
 		$weights = array(
 			'100' => '100',
 			'200' => '200',
@@ -63,19 +58,10 @@ trait WP_Swiper_Admin_Controls {
 			<?php // The device icons at the end of the label's line, as over a responsive setting. ?>
 			<div class="wp-swiper-modal__size-head">
 				<label class="wp-swiper-modal__size-label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
-				<span class="wp-swiper-devices" role="group" aria-label="<?php esc_attr_e( 'Device', 'wp-swiper' ); ?>">
-					<?php foreach ( $devices as $device => $meta ) : ?>
-						<button type="button" class="wp-swiper-devices__btn<?php echo 'desktop' === $device ? ' is-active' : ''; ?>"
-							data-device="<?php echo esc_attr( $device ); ?>"
-							aria-pressed="<?php echo 'desktop' === $device ? 'true' : 'false'; ?>"
-							title="<?php echo esc_attr( $meta[0] ); ?>">
-							<span class="dashicons <?php echo esc_attr( $meta[1] ); ?>" aria-hidden="true"></span>
-						</button>
-					<?php endforeach; ?>
-				</span>
+				<?php self::device_buttons(); ?>
 			</div>
 			<span class="wp-swiper-modal__size-field">
-				<?php foreach ( $devices as $device => $meta ) : ?>
+				<?php foreach ( self::devices() as $device => $meta ) : ?>
 					<?php // Desktop's id: the label's. Empty desktop: the plugin's 16px (admin.js puts the inherited one into the others). ?>
 					<input type="number" min="8" max="200" step="1" class="wp-swiper-modal__size-input" data-device="<?php echo esc_attr( $device ); ?>"
 						<?php echo 'desktop' === $device ? 'id="' . esc_attr( $id ) . '" placeholder="16"' : 'hidden'; ?>

@@ -39,10 +39,13 @@
 ## Стан
 
 - Останній реліз **v3.8.0** (2026-11-30): новий ефект **Lanes** — смуги фото
-  назустріч, нахил; `docs/decisions.md` «Ефект Lanes». Браузерні тести для
-  нього не проганялись (на роботі плагін на сайті був вимкнений): додати
-  випадок у `tests/browser/cases.php` і зняти знімки. Попередній — v3.7.3
-  (2026-11-26): Image border у колажі — власний `border` місця.
+  назустріч, нахил; `docs/decisions.md` «Ефект Lanes». Браузерні тести —
+  `tests/browser/lanes.spec.js` (без знімків: смуги рухаються). Попередній —
+  v3.7.3 (2026-11-26): Image border у колажі — власний `border` місця.
+- Аудит 2026-12-01 (після 3.8.0, ще не в релізі): `docs/decisions.md`
+  «Аудит 2026-12-01» — що виправлено, що прибрано, нові тести.
+- `reducedMotion: 'reduce'` у `playwright.config.js` (верхній `use`) не діє;
+  у тесті, якому він потрібен, — `test.use( { contextOptions: { reducedMotion } } )`.
 - Тести `admin.spec.js` «Slide info: caption» і «Art: Image size» падають і на
   чистій 3.7.1: Chrome пише в консоль «Permissions policy violation: unload is
   not allowed» (сторінка редактора WordPress), а тести ловлять усі помилки
@@ -245,7 +248,7 @@
 **PHPUnit** — `tests/README.md`. PHP 7.4+, Composer, окрема база MySQL
 `wp_swiper_tests` лише для тестів (тести стирають її таблиці), `WP_CORE_DIR` —
 копія ядра WordPress (можна скопіювати ядро сайту без `wp-content`,
-`wp-config.php` і `_backups`). 470 тестів (2026-11-12); CI ганяє їх на PHP
+`wp-config.php` і `_backups`). 512 тестів (2026-12-01); CI ганяє їх на PHP
 7.4 / 8.3 при push у `main` та на PR.
 
 - **Вдома** (OSPanel): PHP `C:/OSPanel/modules/PHP-8.3/PHP/php.exe` (і

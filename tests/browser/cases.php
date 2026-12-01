@@ -281,4 +281,14 @@ return array(
 		'settings' => array( 'effect' => 'art', 'art_style' => 'grid-shapes', 'art_cells_columns' => '5', 'art_cells_rows' => '4', 'art_cells' => '5x4:0,0,0,0,1,0,2,2,0,1,0,2,2,0,3,0,0,0,0,3;2=40', 'art_height' => '420', 'art_gap' => '10', 'art_rounded' => '1', 'art_radius' => '30', 'art_shape_target' => 'one', 'lightbox' => '1' ),
 		'photos'   => 4,
 	),
+	// Lanes (2026-12-01, the audit): rows of photos moving in a loop, each the other way to its
+	// neighbours, the stage tilted; columns upright. No snapshots: they move (lanes.spec.js).
+	'lanes' => array(
+		'settings' => array( 'effect' => 'lanes', 'lanes_count' => '3', 'lanes_tilt' => '-8', 'lanes_speed' => '120', 'lanes_alternate' => '1', 'lanes_pause' => '1', 'height' => '420', 'lightbox' => '1' ),
+		'photos'   => 6,
+	),
+	'lanes-columns' => array(
+		'settings' => array( 'effect' => 'lanes', 'lanes_orientation' => 'columns', 'lanes_count' => '3', 'lanes_count_mobile' => '2', 'lanes_tilt' => '0', 'lanes_ratio' => '3-4', 'lanes_direction' => 'reverse', 'height' => '480' ),
+		'photos'   => 6,
+	),
 );
