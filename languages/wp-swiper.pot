@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Swiper 3.8.1\n"
+"Project-Id-Version: WP Swiper 3.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-swiper-main\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T15:54:26+01:00\n"
+"POT-Creation-Date: 2026-12-09T12:22:30+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-swiper\n"
@@ -109,7 +109,7 @@ msgid "Height unit"
 msgstr ""
 
 #: includes/art-fields.php:139
-#: includes/art-fields.php:785
+#: includes/art-fields.php:790
 #: includes/settings-fields/general.php:264
 #: includes/settings-fields/general.php:384
 #: includes/settings-fields/general.php:412
@@ -124,8 +124,8 @@ msgid "Alignment"
 msgstr ""
 
 #: includes/art-fields.php:152
-#: includes/art-fields.php:681
-#: includes/art-fields.php:714
+#: includes/art-fields.php:686
+#: includes/art-fields.php:719
 #: includes/settings-fields/layout-look.php:20
 #: includes/settings-fields/layout-look.php:493
 #: includes/trait-wp-swiper-admin-controls.php:138
@@ -133,10 +133,10 @@ msgid "Left"
 msgstr ""
 
 #: includes/art-fields.php:153
-#: includes/art-fields.php:406
-#: includes/art-fields.php:700
-#: includes/art-fields.php:715
-#: includes/settings-fields/layout-collage.php:306
+#: includes/art-fields.php:410
+#: includes/art-fields.php:705
+#: includes/art-fields.php:720
+#: includes/settings-fields/layout-collage.php:310
 #: includes/settings-fields/layout-effects.php:332
 #: includes/settings-fields/layout-look.php:16
 #: includes/settings-fields/layout-look.php:483
@@ -147,8 +147,8 @@ msgid "Center"
 msgstr ""
 
 #: includes/art-fields.php:154
-#: includes/art-fields.php:682
-#: includes/art-fields.php:716
+#: includes/art-fields.php:687
+#: includes/art-fields.php:721
 #: includes/settings-fields/layout-look.php:21
 #: includes/settings-fields/layout-look.php:495
 #: includes/trait-wp-swiper-admin-controls.php:139
@@ -201,7 +201,7 @@ msgid "How wide the gap at the bottom is; 0 on a device: none there."
 msgstr ""
 
 #: includes/art-fields.php:248
-#: includes/art-fields.php:802
+#: includes/art-fields.php:807
 #: includes/settings-fields/layout-collage.php:181
 #: includes/settings-fields/layout-lanes.php:108
 #: includes/settings-fields/layout-look.php:79
@@ -209,7 +209,7 @@ msgid "Gap (px)"
 msgstr ""
 
 #: includes/art-fields.php:264
-#: includes/art-fields.php:897
+#: includes/art-fields.php:902
 #: includes/settings-fields/general.php:140
 #: includes/settings-fields/layout-effects.php:431
 #: includes/settings-fields/layout-look.php:92
@@ -217,7 +217,7 @@ msgid "Rounded corners"
 msgstr ""
 
 #: includes/art-fields.php:272
-#: includes/art-fields.php:904
+#: includes/art-fields.php:909
 #: includes/settings-fields/general.php:147
 #: includes/settings-fields/layout-effects.php:443
 #: includes/settings-fields/layout-look.php:103
@@ -271,7 +271,7 @@ msgid "Image"
 msgstr ""
 
 #: includes/art-fields.php:352
-#: includes/art-fields.php:435
+#: includes/art-fields.php:440
 #: includes/settings-fields/layout-collage.php:257
 msgid "Image size (%)"
 msgstr ""
@@ -291,459 +291,459 @@ msgstr ""
 msgid "Shortcodes work here too: a form, a theme's HTML block with buttons… With one, nothing is cut: the window scrolls where it is too tall."
 msgstr ""
 
-#: includes/art-fields.php:375
-#: includes/art-fields.php:457
+#: includes/art-fields.php:377
+#: includes/art-fields.php:462
 #: includes/settings-fields/content.php:23
 #: includes/settings-fields/layout-collage.php:277
 msgid "Font size (px)"
 msgstr ""
 
-#: includes/art-fields.php:382
+#: includes/art-fields.php:384
 msgid "Text that does not fit in the window's box is cut at a word, with \"…\". A round window keeps it in the square inside it; another shape cuts it off at its edge: keep a Padding."
 msgstr ""
 
-#: includes/art-fields.php:388
-#: includes/settings-fields/layout-collage.php:289
+#: includes/art-fields.php:391
+#: includes/settings-fields/layout-collage.php:291
 msgid "Padding (px)"
 msgstr ""
 
-#: includes/art-fields.php:395
+#: includes/art-fields.php:398
 msgid "Between the window's box and the image and text."
 msgstr ""
 
-#: includes/art-fields.php:401
-#: includes/settings-fields/layout-collage.php:301
+#: includes/art-fields.php:405
+#: includes/settings-fields/layout-collage.php:304
 msgid "Vertical alignment"
 msgstr ""
 
-#: includes/art-fields.php:405
-#: includes/art-fields.php:679
-#: includes/art-fields.php:699
-#: includes/settings-fields/layout-collage.php:305
+#: includes/art-fields.php:409
+#: includes/art-fields.php:684
+#: includes/art-fields.php:704
+#: includes/settings-fields/layout-collage.php:309
 #: includes/settings-fields/layout-look.php:18
 #: includes/settings-fields/layout-look.php:482
 #: includes/trait-wp-swiper-admin-controls.php:140
 msgid "Top"
 msgstr ""
 
-#: includes/art-fields.php:407
-#: includes/art-fields.php:680
-#: includes/settings-fields/layout-collage.php:307
+#: includes/art-fields.php:411
+#: includes/art-fields.php:685
+#: includes/settings-fields/layout-collage.php:311
 #: includes/settings-fields/layout-look.php:23
 #: includes/settings-fields/layout-look.php:484
 #: includes/trait-wp-swiper-admin-controls.php:141
 msgid "Bottom"
 msgstr ""
 
-#: includes/art-fields.php:414
+#: includes/art-fields.php:419
 #: includes/class-wp-swiper-settings.php:849
 #: includes/class-wp-swiper-settings.php:889
 #: includes/settings-fields/content.php:57
-#: includes/settings-fields/layout-collage.php:313
+#: includes/settings-fields/layout-collage.php:317
 msgid "Background"
 msgstr ""
 
-#: includes/art-fields.php:417
+#: includes/art-fields.php:422
 msgid "The window's color under the image and text, along its shape; at Opacity 0 (as by default) there is none."
 msgstr ""
 
-#: includes/art-fields.php:427
+#: includes/art-fields.php:432
 msgid "Image in the opening"
 msgstr ""
 
-#: includes/art-fields.php:443
+#: includes/art-fields.php:448
 msgid "Of the free space in the opening; the image keeps its proportions. With text under it: at most half the height."
 msgstr ""
 
-#: includes/art-fields.php:449
+#: includes/art-fields.php:454
 msgid "Text in the opening"
 msgstr ""
 
-#: includes/art-fields.php:469
+#: includes/art-fields.php:474
 msgid "Gap from the photos (px)"
 msgstr ""
 
-#: includes/art-fields.php:487
+#: includes/art-fields.php:492
 msgid "Background size"
 msgstr ""
 
-#: includes/art-fields.php:492
+#: includes/art-fields.php:497
 #: includes/settings-fields/layout-look.php:436
 msgid "Contain"
 msgstr ""
 
-#: includes/art-fields.php:493
+#: includes/art-fields.php:498
 #: includes/settings-fields/layout-look.php:435
 msgid "Cover"
 msgstr ""
 
-#: includes/art-fields.php:495
+#: includes/art-fields.php:500
 msgid "Contain: the whole shape, as large as fits in the block. Cover: it fills the block, what does not fit cut off at its edges."
 msgstr ""
 
-#: includes/art-fields.php:502
+#: includes/art-fields.php:507
 msgid "Background position"
 msgstr ""
 
-#: includes/art-fields.php:507
+#: includes/art-fields.php:512
 #: includes/settings-fields/general.php:302
 msgid "Left top"
 msgstr ""
 
-#: includes/art-fields.php:508
+#: includes/art-fields.php:513
 #: includes/settings-fields/general.php:303
 msgid "Left center"
 msgstr ""
 
-#: includes/art-fields.php:509
+#: includes/art-fields.php:514
 #: includes/settings-fields/general.php:304
 msgid "Left bottom"
 msgstr ""
 
-#: includes/art-fields.php:510
+#: includes/art-fields.php:515
 #: includes/settings-fields/general.php:305
 msgid "Right top"
 msgstr ""
 
-#: includes/art-fields.php:511
+#: includes/art-fields.php:516
 #: includes/settings-fields/general.php:306
 msgid "Right center"
 msgstr ""
 
-#: includes/art-fields.php:512
+#: includes/art-fields.php:517
 #: includes/settings-fields/general.php:307
 msgid "Right bottom"
 msgstr ""
 
-#: includes/art-fields.php:513
+#: includes/art-fields.php:518
 msgid "Center top"
 msgstr ""
 
-#: includes/art-fields.php:514
+#: includes/art-fields.php:519
 msgid "Center center"
 msgstr ""
 
-#: includes/art-fields.php:515
+#: includes/art-fields.php:520
 msgid "Center bottom"
 msgstr ""
 
-#: includes/art-fields.php:517
+#: includes/art-fields.php:522
 msgid "Contain: where the shape sits in the block. Cover: which part of it stays in view."
 msgstr ""
 
-#: includes/art-fields.php:525
+#: includes/art-fields.php:530
 msgid "Only on the middle photo"
 msgstr ""
 
-#: includes/art-fields.php:528
+#: includes/art-fields.php:533
 msgid "Art: the photos around it show none."
 msgstr ""
 
-#: includes/art-fields.php:537
-#: includes/settings-fields/layout-collage.php:323
+#: includes/art-fields.php:542
+#: includes/settings-fields/layout-collage.php:339
 msgid "Swap in the other photos"
 msgstr ""
 
-#: includes/art-fields.php:540
+#: includes/art-fields.php:545
 msgid "Every so often a photo fades to another one (What changes). The shape does not change."
 msgstr ""
 
-#: includes/art-fields.php:550
-#: includes/art-fields.php:567
+#: includes/art-fields.php:555
+#: includes/art-fields.php:572
 msgid "What changes"
 msgstr ""
 
-#: includes/art-fields.php:554
+#: includes/art-fields.php:559
 msgid "Any piece at random"
 msgstr ""
 
-#: includes/art-fields.php:555
+#: includes/art-fields.php:560
 msgid "The middle photo"
 msgstr ""
 
-#: includes/art-fields.php:557
+#: includes/art-fields.php:562
 msgid "Any piece at random: only with more photos than pieces, those not shown come in. The middle photo: it goes through all the photos in turn, the ring stays as it is."
 msgstr ""
 
-#: includes/art-fields.php:571
+#: includes/art-fields.php:576
 msgid "One window at random"
 msgstr ""
 
-#: includes/art-fields.php:572
+#: includes/art-fields.php:577
 msgid "The windows in turn"
 msgstr ""
 
-#: includes/art-fields.php:573
+#: includes/art-fields.php:578
 msgid "All windows at once"
 msgstr ""
 
-#: includes/art-fields.php:574
+#: includes/art-fields.php:579
 msgid "One photo through all windows"
 msgstr ""
 
-#: includes/art-fields.php:576
+#: includes/art-fields.php:581
 msgid "One window at random, or in turn (the main one, then the next): only with more photos than windows, those not shown come in. All windows at once: as a slider, each takes the photo of the next one, the main one the next photo. One photo through all windows: the shape is a stencil over one photo, its caption in the middle of the shape; the next photo comes into all windows at once (with Photo swapping on)."
 msgstr ""
 
-#: includes/art-fields.php:587
+#: includes/art-fields.php:592
 msgid "Appearance"
 msgstr ""
 
-#: includes/art-fields.php:591
+#: includes/art-fields.php:596
 msgid "All together"
 msgstr ""
 
-#: includes/art-fields.php:592
+#: includes/art-fields.php:597
 msgid "At random"
 msgstr ""
 
-#: includes/art-fields.php:593
+#: includes/art-fields.php:598
 #: includes/class-wp-swiper-admin.php:193
 #: includes/settings-fields/layout-lanes.php:67
 #: includes/settings-fields/layout-look.php:372
 msgid "Left to right"
 msgstr ""
 
-#: includes/art-fields.php:594
+#: includes/art-fields.php:599
 #: includes/class-wp-swiper-admin.php:197
 msgid "Top to bottom"
 msgstr ""
 
-#: includes/art-fields.php:595
+#: includes/art-fields.php:600
 msgid "Diagonally"
 msgstr ""
 
-#: includes/art-fields.php:596
+#: includes/art-fields.php:601
 msgid "From the middle out"
 msgstr ""
 
-#: includes/art-fields.php:598
+#: includes/art-fields.php:603
 msgid "The order the windows show a new photo in, one after another over the Fade speed; also when the shape first shows. With One photo through all windows or All windows at once."
 msgstr ""
 
-#: includes/art-fields.php:604
-#: includes/settings-fields/layout-collage.php:332
+#: includes/art-fields.php:609
+#: includes/settings-fields/layout-collage.php:348
 msgid "A new photo every (ms)"
 msgstr ""
 
-#: includes/art-fields.php:616
-#: includes/settings-fields/layout-collage.php:344
+#: includes/art-fields.php:621
+#: includes/settings-fields/layout-collage.php:360
 msgid "Fade (ms)"
 msgstr ""
 
-#: includes/art-fields.php:628
+#: includes/art-fields.php:633
 #: includes/settings-fields/general.php:113
-#: includes/settings-fields/layout-collage.php:356
+#: includes/settings-fields/layout-collage.php:372
 #: includes/settings-fields/layout-lanes.php:98
 msgid "Pause on hover"
 msgstr ""
 
-#: includes/art-fields.php:641
+#: includes/art-fields.php:646
 msgid "Word"
 msgstr ""
 
-#: includes/art-fields.php:645
+#: includes/art-fields.php:650
 msgid "Each letter is a window onto the photo, with a strip under it. Spaces leave a wider gap."
 msgstr ""
 
-#: includes/art-fields.php:653
+#: includes/art-fields.php:658
 #: includes/class-wp-swiper-preview.php:113
 msgid "Photos"
 msgstr ""
 
-#: includes/art-fields.php:657
+#: includes/art-fields.php:662
 msgid "One photo through all letters"
 msgstr ""
 
-#: includes/art-fields.php:658
+#: includes/art-fields.php:663
 msgid "A photo in each letter"
 msgstr ""
 
-#: includes/art-fields.php:660
+#: includes/art-fields.php:665
 msgid "A photo in each letter: in the slides' order, repeated when there are fewer; drag a photo onto another letter in the preview to swap them."
 msgstr ""
 
-#: includes/art-fields.php:674
+#: includes/art-fields.php:679
 msgid "Text position"
 msgstr ""
 
-#: includes/art-fields.php:684
+#: includes/art-fields.php:689
 msgid "Where the word is. Top or Bottom: across, the strips going down or up from it. Left or Right: the letters one under another (read from the top), the strips going out to the other side."
 msgstr ""
 
-#: includes/art-fields.php:694
-#: includes/art-fields.php:708
+#: includes/art-fields.php:699
+#: includes/art-fields.php:713
 msgid "Letter alignment"
 msgstr ""
 
-#: includes/art-fields.php:701
+#: includes/art-fields.php:706
 msgid "Bottom (baseline)"
 msgstr ""
 
-#: includes/art-fields.php:703
+#: includes/art-fields.php:708
 msgid "The letters against one another: their tops, middles or bottoms on one line."
 msgstr ""
 
-#: includes/art-fields.php:713
+#: includes/art-fields.php:718
 msgid "As Text position"
 msgstr ""
 
-#: includes/art-fields.php:718
+#: includes/art-fields.php:723
 msgid "The letters one under another: their left edges, middles or right edges on one line. As Text position: the edge the word stands at."
 msgstr ""
 
-#: includes/art-fields.php:724
+#: includes/art-fields.php:729
 msgid "Font"
 msgstr ""
 
-#: includes/art-fields.php:729
+#: includes/art-fields.php:734
 msgid "The theme's headings"
 msgstr ""
 
-#: includes/art-fields.php:730
+#: includes/art-fields.php:735
 msgid "Serif"
 msgstr ""
 
-#: includes/art-fields.php:731
+#: includes/art-fields.php:736
 msgid "Sans-serif"
 msgstr ""
 
-#: includes/art-fields.php:732
+#: includes/art-fields.php:737
 msgid "By name"
 msgstr ""
 
-#: includes/art-fields.php:738
+#: includes/art-fields.php:743
 msgid "Weight"
 msgstr ""
 
-#: includes/art-fields.php:743
+#: includes/art-fields.php:748
 msgid "Normal"
 msgstr ""
 
-#: includes/art-fields.php:744
+#: includes/art-fields.php:749
 msgid "Bold"
 msgstr ""
 
-#: includes/art-fields.php:745
+#: includes/art-fields.php:750
 #: includes/class-wp-swiper-palette.php:94
 msgid "Black"
 msgstr ""
 
-#: includes/art-fields.php:747
+#: includes/art-fields.php:752
 msgid "Bold letters make wider windows: thin ones show little of the photo."
 msgstr ""
 
-#: includes/art-fields.php:755
+#: includes/art-fields.php:760
 msgid "Font name"
 msgstr ""
 
-#: includes/art-fields.php:759
+#: includes/art-fields.php:764
 msgid "A font the site already loads (the theme's are in the list), or any on every computer. One the page does not load shows in a plain font instead: nothing is fetched for it. Another font: have the theme load it first (WoodMart: Theme settings > Typography > Advanced typography, a rule with that font; Local Google fonts keeps it on your server). It is then in the list."
 msgstr ""
 
-#: includes/art-fields.php:765
+#: includes/art-fields.php:770
 msgid "Letter size"
 msgstr ""
 
-#: includes/art-fields.php:773
+#: includes/art-fields.php:778
 msgid "Auto: the word as wide as it can be (the letters at most 70% of the Height). %: of the Height, the letters no taller than this. With strips right or left there is no Letter size: the word fills the Height."
 msgstr ""
 
-#: includes/art-fields.php:779
+#: includes/art-fields.php:784
 msgid "Letter size unit"
 msgstr ""
 
-#: includes/art-fields.php:794
+#: includes/art-fields.php:799
 msgid "Stretch letters"
 msgstr ""
 
-#: includes/art-fields.php:797
+#: includes/art-fields.php:802
 msgid "Each letter wider (up to twice), to fill its strip, or with strips as the letter the word the width; their height stays. Good with narrow fonts; it changes the font's look."
 msgstr ""
 
-#: includes/art-fields.php:819
+#: includes/art-fields.php:824
 #: includes/class-wp-swiper-art.php:292
 msgid "Strips"
 msgstr ""
 
-#: includes/art-fields.php:822
+#: includes/art-fields.php:827
 msgid "Off: the letters alone, as large as the block allows, at their Text position."
 msgstr ""
 
-#: includes/art-fields.php:829
+#: includes/art-fields.php:834
 msgid "Strip width"
 msgstr ""
 
-#: includes/art-fields.php:833
+#: includes/art-fields.php:838
 msgid "Same for all"
 msgstr ""
 
-#: includes/art-fields.php:834
+#: includes/art-fields.php:839
 msgid "As the letter"
 msgstr ""
 
-#: includes/art-fields.php:836
+#: includes/art-fields.php:841
 msgid "Same for all: the strips as wide as each other, Gap apart, each letter in the middle of its strip (the widest letter sets the size). As the letter: each strip as wide as its letter, the letters and their strips Gap apart."
 msgstr ""
 
-#: includes/art-fields.php:843
+#: includes/art-fields.php:848
 msgid "Lengths"
 msgstr ""
 
-#: includes/art-fields.php:847
+#: includes/art-fields.php:852
 msgid "Different lengths"
 msgstr ""
 
-#: includes/art-fields.php:848
+#: includes/art-fields.php:853
 msgid "All the same"
 msgstr ""
 
-#: includes/art-fields.php:849
+#: includes/art-fields.php:854
 msgid "Longer in the middle"
 msgstr ""
 
-#: includes/art-fields.php:850
+#: includes/art-fields.php:855
 msgid "Longer at the sides"
 msgstr ""
 
-#: includes/art-fields.php:859
+#: includes/art-fields.php:864
 msgid "Strips into letters (%)"
 msgstr ""
 
-#: includes/art-fields.php:866
+#: includes/art-fields.php:871
 msgid "How far each strip goes into its letter, of the letter's size: the letter's end merges into the strip. 0: the letters whole."
 msgstr ""
 
-#: includes/art-fields.php:871
+#: includes/art-fields.php:876
 msgid "Shortest (%)"
 msgstr ""
 
-#: includes/art-fields.php:882
+#: includes/art-fields.php:887
 msgid "Longest (%)"
 msgstr ""
 
-#: includes/art-fields.php:889
+#: includes/art-fields.php:894
 msgid "Of the height under the letters. All the same: Longest."
 msgstr ""
 
-#: includes/art-fields.php:912
+#: includes/art-fields.php:917
 msgid "At most half the strip's width: a larger one rounds its end in a half circle."
 msgstr ""
 
-#: includes/art-fields.php:917
+#: includes/art-fields.php:922
 #: includes/class-wp-swiper-preview.php:114
 msgid "Corners"
 msgstr ""
 
-#: includes/art-fields.php:921
+#: includes/art-fields.php:926
 msgid "At the strip's end"
 msgstr ""
 
-#: includes/art-fields.php:922
+#: includes/art-fields.php:927
 msgid "At both ends"
 msgstr ""
 
-#: includes/art-fields.php:924
+#: includes/art-fields.php:929
 msgid "At both ends: by the letter too (where the strip is wider than the letter's foot)."
 msgstr ""
 
@@ -2417,22 +2417,30 @@ msgid "Of the width inside the place; the image keeps its proportions. With text
 msgstr ""
 
 #: includes/settings-fields/layout-collage.php:272
-msgid "Shortcodes work here too: a form, a theme\\x27s HTML block with buttons… With one, nothing is cut: the place scrolls where it is too tall."
+msgid "Shortcodes work here too: a form, a theme's HTML block with buttons… With one, nothing is cut: the place scrolls where it is too tall."
 msgstr ""
 
-#: includes/settings-fields/layout-collage.php:284
+#: includes/settings-fields/layout-collage.php:286
 msgid "Text that does not fit in the place is cut at a word, with \"…\"."
 msgstr ""
 
-#: includes/settings-fields/layout-collage.php:296
+#: includes/settings-fields/layout-collage.php:299
 msgid "Between the place's edge and the image and text."
 msgstr ""
 
-#: includes/settings-fields/layout-collage.php:316
+#: includes/settings-fields/layout-collage.php:321
 msgid "The place's color under the image and text; at Opacity 0 (as by default) there is none."
 msgstr ""
 
-#: includes/settings-fields/layout-collage.php:326
+#: includes/settings-fields/layout-collage.php:329
+msgid "Turn with the collage"
+msgstr ""
+
+#: includes/settings-fields/layout-collage.php:332
+msgid "With Rotation: the content tilted as the collage is, filling its place. Off: upright, as large as fits inside the place."
+msgstr ""
+
+#: includes/settings-fields/layout-collage.php:342
 msgid "With more photos than places: every so often a place, at random, fades to a photo not shown yet. The arrangement does not change."
 msgstr ""
 

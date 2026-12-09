@@ -4,7 +4,7 @@ Tags: slider, carousel, swiper, gallery, wpbakery
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.8.1
+Stable tag: 3.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,11 @@ It does not apply with the current settings (for example "Next slide when the vi
 Yes: a video from the media library, or a YouTube or Vimeo link (paste it under the slides). Its poster image is chosen on the Video page of the settings. Browsers only start a video by themselves without sound, so keep "Muted" on with "Play automatically".
 
 == Changelog ==
+
+= 3.9.0 =
+* Collage, Content in a place: "Turn with the collage" — with Rotation, the content can tilt with the collage and fill its place, instead of standing upright and smaller inside it (off by default). Shown only while the collage is turned on some device.
+* The editor: in Content in a place (Collage) and Content in a window (Art), Font size and Padding share a row, and so do Vertical alignment and Background.
+* Fixed: the Text help of Content in a place showed "\x27" instead of an apostrophe.
 
 = 3.8.1 =
 * Deleting the plugin now also removes the YouTube / Vimeo details it kept (size, thumbnail, title).
