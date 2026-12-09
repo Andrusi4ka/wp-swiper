@@ -430,3 +430,25 @@ test( 'Art: Image size from a slider in Content in a window and in the Opening',
 	}
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'Collage: "Turn with the collage" only while Content is on and the collage is turned', async ( { page } ) => {
+	const errors = await edit( page, 'collage-content' );
+	await openPage( page, 'layout' );
+	const turn = page.locator( '[data-field="collage_content_turn"]' );
+	const angle = page.locator( '[data-field="collage_rotate"] .wp-swiper-devices__input[data-device="desktop"]' );
+	// Not turned: not there.
+	await expect( turn ).toBeHidden();
+	await angle.fill( '10' );
+	await angle.press( 'Tab' );
+	await expect( turn ).toBeVisible();
+	// Content off: not there either.
+	await page.uncheck( '#wp-swiper-collage_content' );
+	await expect( turn ).toBeHidden();
+	await page.check( '#wp-swiper-collage_content' );
+	await expect( turn ).toBeVisible();
+	await angle.fill( '0' );
+	await angle.press( 'Tab' );
+	await expect( turn ).toBeHidden();
+	// Chrome on the WordPress editor page, not ours (CLAUDE.md).
+	expect( errors.filter( ( text ) => ! /Permissions policy violation: unload/.test( text ) ) ).toEqual( [] );
+} );

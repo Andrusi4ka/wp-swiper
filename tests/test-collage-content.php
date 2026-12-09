@@ -112,6 +112,46 @@ class Test_WP_Swiper_Collage_Content extends WP_Swiper_TestCase {
 		$this->assertSame( 2, substr_count( $html, '<p>Me</p>' ) );
 	}
 
+	public function test_turn_with_the_collage() {
+		$this->assertFalse( WP_Swiper_Settings::defaults()['collage_content_turn'] );
+		// Off: upright (no class).
+		$this->assertStringNotContainsString( 'wp-swiper-collage--content-turn', $this->render( $this->values( array( 'collage_rotate' => 10 ) ) ) );
+		// On: the class on the collage (collage.css uses it only while turned).
+		$this->assertStringContainsString( '<div class="wp-swiper-collage wp-swiper-collage--content-turn" data-wp-swiper-collage=', $this->render( $this->values( array( 'collage_rotate' => 10, 'collage_content_turn' => true ) ) ) );
+		// No content: no class.
+		$this->assertStringNotContainsString( 'wp-swiper-collage--content-turn', $this->render( $this->values( array( 'collage_content' => false, 'collage_content_turn' => true ) ) ) );
+		$saved = WP_Swiper_Settings::sanitize( array( 'effect' => 'collage', 'collage_content_turn' => '1' ) );
+		$this->assertTrue( $saved['collage_content_turn'] );
+		$this->assertFalse( WP_Swiper_Settings::sanitize( array( 'effect' => 'collage' ) )['collage_content_turn'] );
+	}
+
+	public function test_turn_with_the_collage_only_while_turned_in_the_editor() {
+		$js = $this->admin_js();
+		$this->assertStringContainsString( "field( 'collage_content_turn' ).toggle( contentOn && turnable && turnedSomewhere );", $js );
+		$css = file_get_contents( WP_SWIPER_DIR . 'assets/css/collage.css' );
+		$this->assertStringContainsString( '.wp-swiper-collage--turned.wp-swiper-collage--content-turn .wp-swiper-collage__cell--content > .wp-swiper-collage__item', $css );
+	}
+
+	public function test_two_rows_font_size_padding_and_alignment_background() {
+		$fields = WP_Swiper_Settings::fields();
+		foreach ( array( 'collage', 'art' ) as $prefix ) {
+			$this->assertSame( $prefix . '_content_text', $fields[ $prefix . '_content_font_size' ]['group'] );
+			$this->assertSame( $prefix . '_content_text', $fields[ $prefix . '_content_padding' ]['group'] );
+			$this->assertSame( $prefix . '_content_look', $fields[ $prefix . '_content_valign' ]['group'] );
+			$this->assertSame( $prefix . '_content_look', $fields[ $prefix . '_content_bg' ]['group'] );
+		}
+	}
+
+	public function test_no_escape_shown_in_a_label_or_help() {
+		foreach ( WP_Swiper_Settings::fields() as $key => $field ) {
+			foreach ( array( 'label', 'help' ) as $text ) {
+				if ( isset( $field[ $text ] ) ) {
+					$this->assertDoesNotMatchRegularExpression( '/\\\\x[0-9a-f]{2}/i', $field[ $text ], $key );
+				}
+			}
+		}
+	}
+
 	public function test_saved_values_sanitized() {
 		$saved = WP_Swiper_Settings::sanitize(
 			array(
@@ -130,7 +170,7 @@ class Test_WP_Swiper_Collage_Content extends WP_Swiper_TestCase {
 
 	public function test_a_block_of_its_own_on_the_layout_page() {
 		$blocks = WP_Swiper_Settings::blocks()['layout'];
-		$this->assertSame( array( 'collage_content', 'collage_content_place', 'collage_content_image', 'collage_content_image_size', 'collage_content_text', 'collage_content_font_size', 'collage_content_padding', 'collage_content_valign', 'collage_content_bg' ), $blocks['collage_content']['fields'] );
+		$this->assertSame( array( 'collage_content', 'collage_content_place', 'collage_content_image', 'collage_content_image_size', 'collage_content_text', 'collage_content_font_size', 'collage_content_padding', 'collage_content_valign', 'collage_content_bg', 'collage_content_turn' ), $blocks['collage_content']['fields'] );
 		// Right after Size and fit.
 		$keys = array_keys( $blocks );
 		$this->assertSame( array_search( 'size', $keys, true ) + 1, array_search( 'collage_content', $keys, true ) );

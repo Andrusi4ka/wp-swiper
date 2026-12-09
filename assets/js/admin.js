@@ -881,6 +881,12 @@
 			[ 'collage_content_place', 'collage_content_image', 'collage_content_image_size', 'collage_content_text', 'collage_content_font_size', 'collage_content_padding', 'collage_content_valign', 'collage_content_bg' ].forEach( function ( name ) {
 				field( name ).toggle( contentOn );
 			} );
+			// Turn with the collage: while the collage is turned on some device.
+			var turnedSomewhere = false;
+			field( 'collage_rotate' ).find( '.wp-swiper-devices__input' ).each( function () {
+				turnedSomewhere = turnedSomewhere || ( $( this ).val() !== '' && Number( $( this ).val() ) !== 0 );
+			} );
+			field( 'collage_content_turn' ).toggle( contentOn && turnable && turnedSomewhere );
 			// The preview says the content is dragged as a photo is.
 			$( '.wp-swiper-preview__hint[data-effect="collage-content"]' ).prop( 'hidden', ! contentOn );
 			var swapping = collage && $( '#wp-swiper-collage_swap' ).is( ':checked' );

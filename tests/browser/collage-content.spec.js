@@ -176,3 +176,28 @@ test( 'collage-content-few: dragged onto the 5th place, it is in the 5th', async
 	expect( after ).toBe( 4 );
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'collage-content-turn: "Turn with the collage", tilted with it and as large as its place', async ( { page } ) => {
+	const errors = await open( page, 'collage-content-turn' );
+	const found = await state( page );
+	expect( found.contents ).toBe( 1 );
+	// Tilted: its box on the page larger than it is.
+	expect( found.upright ).toBe( false );
+	expect( found.fits ).toBe( true );
+	expect( found.background ).toBe( 'rgb(30, 60, 90)' );
+	const sizes = await page.evaluate( () => {
+		const cell = document.querySelector( '.wp-swiper-collage__cell--content' );
+		const item = cell.firstElementChild;
+		const inner = cell.querySelector( '.wp-swiper-content__inner' );
+		return { transform: getComputedStyle( item ).transform, cell: [ cell.clientWidth, cell.clientHeight ], item: [ item.offsetWidth, item.offsetHeight ], inner: [ inner.offsetWidth, inner.offsetHeight ] };
+	} );
+	// Not turned back: it fills its place as unturned.
+	expect( sizes.transform ).toBe( 'none' );
+	expect( Math.abs( sizes.item[ 0 ] - sizes.cell[ 0 ] ) ).toBeLessThanOrEqual( 1 );
+	expect( Math.abs( sizes.item[ 1 ] - sizes.cell[ 1 ] ) ).toBeLessThanOrEqual( 1 );
+	expect( Math.abs( sizes.inner[ 0 ] - sizes.cell[ 0 ] ) ).toBeLessThanOrEqual( 1 );
+	expect( Math.abs( sizes.inner[ 1 ] - sizes.cell[ 1 ] ) ).toBeLessThanOrEqual( 1 );
+	// The photos still upright (turned back).
+	expect( await page.evaluate( () => getComputedStyle( document.querySelector( '.wp-swiper-collage__cell:not(.wp-swiper-collage__cell--content) > .wp-swiper-collage__item' ) ).transform ) ).not.toBe( 'none' );
+	expect( errors ).toEqual( [] );
+} );

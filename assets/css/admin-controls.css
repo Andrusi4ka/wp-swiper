@@ -129,6 +129,25 @@
 	min-width: 0;
 }
 
+/* Content in a place / in a window: Font size and Padding in halves, their
+   inputs as wide as the half and level even where a label takes two lines. */
+.wp-swiper-field-group[data-group="collage_content_text"],
+.wp-swiper-field-group[data-group="art_content_text"] {
+	align-items: flex-end;
+}
+
+.wp-swiper-field-group[data-group="collage_content_text"] > .wp-swiper-field,
+.wp-swiper-field-group[data-group="art_content_text"] > .wp-swiper-field {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.wp-swiper-field-group[data-group="collage_content_text"] input[type="number"],
+.wp-swiper-field-group[data-group="art_content_text"] input[type="number"] {
+	width: 100%;
+	min-width: 0;
+}
+
 /* Image shadow: its four numbers in equal columns, their inputs level even
    where a label takes two lines. */
 .wp-swiper-field-group[data-group="image_shadow"] {

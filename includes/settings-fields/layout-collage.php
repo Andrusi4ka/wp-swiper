@@ -269,7 +269,7 @@ return array(
 		'label'   => __( 'Text', 'wp-swiper' ),
 		'type'    => 'editor',
 		'default' => '',
-		'help'    => __( 'Shortcodes work here too: a form, a theme\x27s HTML block with buttons… With one, nothing is cut: the place scrolls where it is too tall.', 'wp-swiper' ),
+		'help'    => __( 'Shortcodes work here too: a form, a theme\'s HTML block with buttons… With one, nothing is cut: the place scrolls where it is too tall.', 'wp-swiper' ),
 	),
 	'collage_content_font_size' => array(
 		'section'    => 'layout',
@@ -277,6 +277,8 @@ return array(
 		'label'      => __( 'Font size (px)', 'wp-swiper' ),
 		'type'       => 'number',
 		'responsive' => true,
+		// In one row with Padding; Vertical alignment with Background (admin-controls.css).
+		'group'      => 'collage_content_text',
 		'default'    => 18,
 		'min'        => 8,
 		'max'        => 120,
@@ -289,6 +291,7 @@ return array(
 		'label'      => __( 'Padding (px)', 'wp-swiper' ),
 		'type'       => 'number',
 		'responsive' => true,
+		'group'      => 'collage_content_text',
 		'default'    => 16,
 		'min'        => 0,
 		'max'        => 200,
@@ -300,6 +303,7 @@ return array(
 		'effects' => array( 'collage' ),
 		'label'   => __( 'Vertical alignment', 'wp-swiper' ),
 		'type'    => 'select',
+		'group'   => 'collage_content_look',
 		'default' => 'center',
 		'choices' => array(
 			'top'    => __( 'Top', 'wp-swiper' ),
@@ -312,8 +316,20 @@ return array(
 		'effects' => array( 'collage' ),
 		'label'   => __( 'Background', 'wp-swiper' ),
 		'type'    => 'alpha_color',
+		'group'   => 'collage_content_look',
 		'default' => 'rgba(0,0,0,0)',
 		'help'    => __( 'The place\'s color under the image and text; at Opacity 0 (as by default) there is none.', 'wp-swiper' ),
+	),
+	// Rotation: Content in a place turned with the collage, as large as its
+	// place (collage.css --content-turn), instead of upright and smaller
+	// inside it. Shown while the collage is turned on some device (admin.js).
+	'collage_content_turn'  => array(
+		'section' => 'layout',
+		'effects' => array( 'collage' ),
+		'label'   => __( 'Turn with the collage', 'wp-swiper' ),
+		'type'    => 'checkbox',
+		'default' => false,
+		'help'    => __( 'With Rotation: the content tilted as the collage is, filling its place. Off: upright, as large as fits inside the place.', 'wp-swiper' ),
 	),
 	// Photo swapping: on the Controls page, with the other settings of how it moves.
 	'collage_swap'          => array(

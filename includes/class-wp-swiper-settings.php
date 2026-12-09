@@ -829,7 +829,7 @@ class WP_Swiper_Settings {
 				// Collage: a place with an image and text instead of a photo.
 				'collage_content' => array(
 					'title'  => __( 'Content in a place', 'wp-swiper' ),
-					'fields' => array( 'collage_content', 'collage_content_place', 'collage_content_image', 'collage_content_image_size', 'collage_content_text', 'collage_content_font_size', 'collage_content_padding', 'collage_content_valign', 'collage_content_bg' ),
+					'fields' => array( 'collage_content', 'collage_content_place', 'collage_content_image', 'collage_content_image_size', 'collage_content_text', 'collage_content_font_size', 'collage_content_padding', 'collage_content_valign', 'collage_content_bg', 'collage_content_turn' ),
 				),
 				// Art's Rounded corners and Image border here too (its own fields,
 				// where a slider's are), and Text mask's Rounded corners (its

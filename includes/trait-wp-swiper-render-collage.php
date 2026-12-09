@@ -82,7 +82,7 @@ trait WP_Swiper_Render_Collage {
 		ob_start();
 		?>
 		<div<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built. ?>>
-			<div class="wp-swiper-collage" data-wp-swiper-collage="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+			<div class="wp-swiper-collage<?php echo '' !== $content && ! empty( $settings['collage_content_turn'] ) ? ' wp-swiper-collage--content-turn' : ''; ?>" data-wp-swiper-collage="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 				<div class="wp-swiper-collage__grid<?php echo $config['fill'] && $config['fill']['desktop'] ? ' wp-swiper-collage__grid--ratio' : ''; ?>"></div>
 				<template class="wp-swiper-collage__pool">
 					<?php

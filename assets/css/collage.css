@@ -231,6 +231,20 @@
 	height: var(--wp-swiper-collage-ih, 100%);
 }
 
+/* "Turn with the collage" (render.php --content-turn): tilted as the
+   collage is, filling its place as unturned. */
+.wp-swiper .wp-swiper-collage--turned.wp-swiper-collage--content-turn .wp-swiper-collage__cell--content > .wp-swiper-collage__item {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: none;
+}
+
+.wp-swiper-collage--turned.wp-swiper-collage--content-turn .wp-swiper-content__inner {
+	width: 100%;
+	height: 100%;
+}
+
 /* Background (frontend.css): the block's height, not the Height (collages
    arranged by their photos' proportions are fitted to it by the script,
    collage.js fillLines()). */
